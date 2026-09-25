@@ -17,6 +17,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.comments import Comment
+from draw_sample import mulberry32
 
 D = lambda s: datetime.strptime(s, "%d %b %Y").date()
 
@@ -121,6 +122,19 @@ SECONDARY = [
  (34,46531,"No","SC10111","Enterprise Investment Scheme","HMRC","THE ALTERNATIVE PALLET COMPANY LTD","Company Registration Number","06646163","","Tax measures (tax credit, or tax/duty exemption)","23 Dec 2024","04 Dec 2025","04 Dec 2025"),
  (35,31050,"No","SC10747","Advanced Propulsion Centre","UKRI Innovate UK","10115504-BCW TREATMENTS LIMITED","companies house number","09549116","£142,500","Direct Grant","13 Nov 2024","28 Feb 2025","28 Feb 2025"),
 ]
+AWAITING = [68766, 68769, 39897, 52059]  # secondary draws found Awaiting Approval
+
+# drawSecondarySet (scripts/browser/draw_in_browser.js) drew 1 + floor(rnd() * 69725)
+# from mulberry32(20260925), skipping repeats, until 35 awards were kept. Replaying it
+# recovers every ID drawn; the kept and Awaiting Approval IDs must fall out of it.
+kept_ids = [rec[1] for rec in SECONDARY]
+rnd, DRAWS = mulberry32(20260925), []
+while kept_ids[-1] not in DRAWS and len(DRAWS) < 400:
+    i = 1 + int(rnd() * 69725)
+    if i not in DRAWS:
+        DRAWS.append(i)
+if [i for i in DRAWS if i in kept_ids] != kept_ids or len(DRAWS) != 63 or not set(AWAITING) <= set(DRAWS):
+    sys.exit("Replaying the secondary draw does not reproduce the kept and Awaiting Approval IDs.")
 
 wb = Workbook()
 
@@ -150,7 +164,7 @@ rows = [
  ("", None),
  ("How to use this sheet", None),
  ("1. Confirm or edit the blue draft queries (Q3, Q5 on Standalone; S2, S3 on Schemes). Fill Q2, Q4 and S4 queries in the yellow cells.", None),
- ("2. When every query cell is final, save the file and record its SHA-256 on the Draw log tab. Do not edit query cells after that.", None),
+ ("2. When every query cell is final, freeze the sheet as set out under \"Freezing the protocol\" in the README. Do not edit query cells after that.", None),
  ("3. Run the pilots first (Role = Pilot). Fix only mechanical problems; record any change on the Draw log tab.", None),
  ("4. Run the main records in one sitting. Fill the yellow outcome cells: hit on page 1 (Y/N/NA), rank, total results, hit within five pages (Y/N/NA).", None),
  ("5. For any record no query found, enter one failure code. Add entry-defect flags (D1 to D7) whatever the search outcome.", None),
@@ -466,7 +480,6 @@ style_range(ws, "A5:G5", font=F_HEAD, fill=FILL_HEAD)
 def summary_row(r, label, sheet, role_rng, hit_col, pp_col, first, last):
     ws.cell(row=r, column=1, value=label)
     hr = f"'{sheet}'!${hit_col}${first}:${hit_col}${last}"
-    pr = f"'{sheet}'!${pp_col}${first}:${pp_col}${last}"
     rr = f"'{sheet}'!$A${first}:$A${last}"
     ws.cell(row=r, column=2, value=f"=COUNTIFS({rr},\"Main\",{hr},\"Y\")+COUNTIFS({rr},\"Main\",{hr},\"N\")")
     ws.cell(row=r, column=3, value=f"=COUNTIFS({rr},\"Main\",{hr},\"Y\")")
@@ -474,7 +487,9 @@ def summary_row(r, label, sheet, role_rng, hit_col, pp_col, first, last):
     n, p, z = f"B{r}", f"D{r}", "$B$3"
     ws.cell(row=r, column=5, value=f"=IF({n}>0,({p}+{z}^2/(2*{n})-{z}*SQRT({p}*(1-{p})/{n}+{z}^2/(4*{n}^2)))/(1+{z}^2/{n}),\"\")")
     ws.cell(row=r, column=6, value=f"=IF({n}>0,({p}+{z}^2/(2*{n})+{z}*SQRT({p}*(1-{p})/{n}+{z}^2/(4*{n}^2)))/(1+{z}^2/{n}),\"\")")
-    ws.cell(row=r, column=7, value=f"=COUNTIFS({rr},\"Main\",{pr},\"Y\")")
+    if pp_col:
+        pr = f"'{sheet}'!${pp_col}${first}:${pp_col}${last}"
+        ws.cell(row=r, column=7, value=f"=COUNTIFS({rr},\"Main\",{pr},\"Y\")")
     for c in range(1, 8):
         cell = ws.cell(row=r, column=c); cell.font = F_BASE; cell.border = BOX
     for c in (4, 5, 6):
@@ -484,22 +499,12 @@ r = 6
 ws.cell(row=r, column=1, value="Standalone awards").font = F_BOLD; r += 1
 for q, lab in qnames:
     summary_row(r, f"{q}: {lab}", "Standalone", None, STAND_HITS[q], STAND_5PP[q], STAND_FIRST, STAND_LAST); r += 1
-ws.cell(row=r, column=1, value="Found on page 1 by any query")
-rr = f"'Standalone'!$A${STAND_FIRST}:$A${STAND_LAST}"; fr = f"'Standalone'!${STAND_FOUND}${STAND_FIRST}:${STAND_FOUND}${STAND_LAST}"
-ws.cell(row=r, column=2, value=f"=COUNTIFS({rr},\"Main\",{fr},\"Y\")+COUNTIFS({rr},\"Main\",{fr},\"N\")")
-ws.cell(row=r, column=3, value=f"=COUNTIFS({rr},\"Main\",{fr},\"Y\")")
-ws.cell(row=r, column=4, value=f"=IF(B{r}>0,C{r}/B{r},\"\")"); ws.cell(row=r, column=4).number_format = "0.0%"
-for c in range(1, 8): ws.cell(row=r, column=c).border = BOX; ws.cell(row=r, column=c).font = F_BASE
+summary_row(r, "Found on page 1 by any query", "Standalone", None, STAND_FOUND, None, STAND_FIRST, STAND_LAST)
 r += 2
 ws.cell(row=r, column=1, value="Schemes").font = F_BOLD; r += 1
 for q, lab in snames:
     summary_row(r, f"{q}: {lab}", "Schemes", None, SCH_HITS[q], SCH_5PP[q], SCH_FIRST, SCH_LAST); r += 1
-ws.cell(row=r, column=1, value="Found on page 1 by any query")
-rr = f"'Schemes'!$A${SCH_FIRST}:$A${SCH_LAST}"; fr = f"'Schemes'!${SCH_FOUND}${SCH_FIRST}:${SCH_FOUND}${SCH_LAST}"
-ws.cell(row=r, column=2, value=f"=COUNTIFS({rr},\"Main\",{fr},\"Y\")+COUNTIFS({rr},\"Main\",{fr},\"N\")")
-ws.cell(row=r, column=3, value=f"=COUNTIFS({rr},\"Main\",{fr},\"Y\")")
-ws.cell(row=r, column=4, value=f"=IF(B{r}>0,C{r}/B{r},\"\")"); ws.cell(row=r, column=4).number_format = "0.0%"
-for c in range(1, 8): ws.cell(row=r, column=c).border = BOX; ws.cell(row=r, column=c).font = F_BASE
+summary_row(r, "Found on page 1 by any query", "Schemes", None, SCH_FOUND, None, SCH_FIRST, SCH_LAST)
 r += 2
 ws.cell(row=r, column=1, value="Publication lag (days)").font = F_BOLD; r += 1
 lag_hdr = ["Set", "Records", "Median", "Minimum", "Maximum"]
@@ -532,6 +537,9 @@ set_widths(ws, {"A": 52, "B": 16, "C": 12, "D": 12, "E": 12, "F": 12, "G": 16})
 # ---------------- Draw log ----------------
 ws = wb.create_sheet("Draw log")
 ws["A1"] = "Draw log"; ws["A1"].font = F_TITLE
+draw_label = {rid: f"K{seq}" for seq, rid, *_ in SECONDARY}
+draw_label.update({rid: "AA" for rid in AWAITING})
+draw_order = "; ".join(f"{n}. {i} {draw_label.get(i, 'x')}" for n, i in enumerate(DRAWS, start=1))
 log = [
  ("Date of draw", "25 Sep 2026"),
  ("Generator", "mulberry32, seed 20260925. First five values 0.475283432751894, 0.34156298893503845, 0.7733166066464037, 0.9350769815500826, 0.8965572987217456 (identical in browser JavaScript and Python)."),
@@ -541,10 +549,11 @@ log = [
  ("Schemes frame", "Schemes list, 16 pages, 1,559 rows. Eligible if start date and publication date on or after 4 Jan 2023: 717 (sum of SC numbers 8,050,377)."),
  ("Schemes rule change", "A first pass using publication date only admitted a scheme started in 2020. Start-date condition added before any search; draw rerun."),
  ("Schemes draw", "Main (first 10): SC11030, SC10910, SC11221, SC10936, SC11375, SC11239, SC11205, SC10998, SC11263, SC11529. Pilots (next 2): SC11100, SC10824."),
- ("Secondary set", "Uniform draws from award IDs 1 to 69,725 (IDs above 69,725 returned empty pages on 25 Sep 2026). 63 IDs drawn: 11 empty, 4 Awaiting Approval (68766, 68769, 39897, 52059), 13 awarded before 4 Jan 2023. 35 kept."),
+ ("Secondary set", f"Uniform draws from award IDs 1 to 69,725 (IDs above 69,725 returned empty pages on 25 Sep 2026). 63 IDs drawn: 11 empty, 4 Awaiting Approval ({', '.join(map(str, AWAITING))}), 13 awarded before 4 Jan 2023. 35 kept."),
+ ("Secondary draw order", "All 63 IDs drawn, in order, regenerated from the seed; the build checks them against the kept and Awaiting Approval IDs. K = kept, with its Seq on the Secondary awards tab; AA = Awaiting Approval; x = empty or awarded before 4 Jan 2023 (which of the two was not recorded). " + draw_order + "."),
  ("Frames saved to repo", "data/raw/: standaloneawards_export_20260925.csv (official export, 2,464 rows, 30 fields), SHA-256 fe64e1fd2847ed919896db5823de7fe2e2c1a4e54d621149e754eb2232d5960b; subsidyschemes_export_20260925.csv (official export, 1,559 rows, 21 fields), SHA-256 304274f8744c4b9aaab994d85e96d4f762530c9087d03f18dcc3b3888f1a3372; standalone_frame_20260925.csv (list pages as read in the browser), SHA-256 4042dd4c5f1bdce829f3c94e1e7bedca24b2bcbe1a32dcbcf3cd75917b6918aa, identical to the export on record number, recipient, award date and status. data/frames/: minimal frames without names, built by scripts/make_minimal_frames.py. scripts/draw_sample.py reproduces all 35 sampled records in order from either. Every sampled field in this sheet matches the exports."),
- ("Query sheet SHA-256 at freeze", None),
- ("Protocol export SHA-256 at freeze", None),
+ ("Protocol export SHA-256 (enter before the freeze)", None),
+ ("Frozen copy SHA-256, from SHA256SUMS (enter after the freeze commit)", None),
  ("Run start (date and time)", None),
  ("Run end (date and time)", None),
  ("Interface changes seen during run", None),

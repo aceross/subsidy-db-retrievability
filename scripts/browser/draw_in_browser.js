@@ -4,6 +4,15 @@
 // scripts/draw_sample.py; this file is not needed for that.
 //
 // Every request below is a GET of a public page, spaced 150 to 300 ms apart.
+//
+// Timezone (note added after the run): both cutoffs below use
+// Date.parse('2023-01-04'), which is midnight UTC, but dates read from the
+// pages ('04 January 2023') parse as local midnight. The run was in a UK
+// browser, where 4 January is UTC+0, so the two agree. East of UTC, the nine
+// eligible schemes dated 4 January 2023 fall before the cutoff and none of the
+// 12 drawn schemes is drawn; west of UTC nothing changes. To rerun drawMain,
+// set the timezone to UTC or UK time first (TZ=UTC in Node).
+// scripts/draw_sample.py compares dates without a timezone and is not affected.
 
 function mulberry32(a) {
   return function () {

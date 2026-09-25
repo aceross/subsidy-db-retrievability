@@ -17,7 +17,7 @@ scripts/         Python scripts to rebuild the frames, rerun the draw and rebuil
 scripts/browser/ Record of the JavaScript run in the browser on 25 Sep 2026
 coding/          Coding sheet for the search run (Task A) and the monitoring audit (Task B)
 results/         Outputs of the run; saved results pages go in results/pdfs/ (not in git)
-SHA256SUMS       Hashes of every data file and the blank coding sheet
+SHA256SUMS       Hashes of every data file and the blank coding sheet (the frozen copy replaces it at the freeze)
 ```
 
 ## Reproduce the sample
@@ -41,7 +41,7 @@ To rebuild the minimal frames from the raw exports: `python3 scripts/make_minima
 
 Generator: mulberry32, seed 20260925; eligible records sorted by number, then shuffled with a Fisher–Yates pass from the last element down. The Python port gives the same values as the JavaScript original.
 
-The secondary set was drawn live from the award ID space in the browser, so it cannot be redrawn offline: whether an ID is empty or awaiting approval depends on the database on the day. Its draw log (IDs drawn and why each was excluded) is on the coding sheet's Draw log tab.
+The secondary set was drawn live from the award ID space in the browser, so it cannot be redrawn offline: whether an ID is empty or awaiting approval depends on the database on the day. The IDs drawn do follow from the seed: the coding sheet's Draw log tab lists all 63 in draw order, marking the 35 kept and the 4 awaiting approval, and `scripts/build_coding_sheet.py` checks that list against them. For the other 24 the log gives only the totals (11 empty, 13 awarded before 4 Jan 2023); which ID fell into which group was not saved.
 
 ## Coding sheet
 
@@ -51,7 +51,14 @@ The secondary set was drawn live from the award ID space in the browser, so it c
 
 ## Freezing the protocol
 
-Before the first search: settle the open decisions at the end of the protocol, export the protocol to Markdown into this folder, record the SHA-256 of the export and of the finished query sheet, and commit.
+Before the first search:
+
+1. Settle the open decisions at the end of the protocol and export it to Markdown as `protocol.md` in this folder.
+2. Finish the query cells on the coding sheet and enter the protocol export's SHA-256 on its Draw log tab. Save and close the sheet.
+3. Copy the sheet to `coding/subsidy_retrievability_coding_sheet_frozen.xlsx`. Never edit or re-save the copy.
+4. In `SHA256SUMS`, replace the coding sheet's line with lines for the protocol export and the frozen copy, and commit. That commit is the freeze.
+
+A workbook cannot hold its own hash, because typing the hash in changes the file. So the frozen copy's hash goes in `SHA256SUMS`, and onto the working sheet's Draw log tab only after the freeze commit. The working sheet then changes during the run, which is why `SHA256SUMS` lists the frozen copy instead. Until the freeze it lists the blank sheet as built, so `shasum -c SHA256SUMS` flags the working sheet once you start editing it.
 
 ## Data sources and handling
 
