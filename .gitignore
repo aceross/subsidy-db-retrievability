@@ -1,0 +1,13 @@
+# The raw exports name every recipient, including some sole traders.
+# They are kept out of version control by default. Delete this line only if
+# the repository stays private. The minimal frames in data/frames/ carry no
+# names and reproduce the draw on their own.
+data/raw/
+
+# Saved results pages from the search run can be large; keep them locally.
+results/pdfs/
+
+.DS_Store
+__pycache__/
+*.pyc
+~$*.xlsx
