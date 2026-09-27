@@ -1,0 +1,91 @@
+{
+  "status": "proposed replacement literals; no searches run",
+  "interpretation": "partial recorded scheme-name retrieval, not purpose/description search",
+  "source": "scripts/build_coding_sheet.py at baseline commit 806e217b906fb156c50da289646ed2aa448cfb63",
+  "records": [
+    {
+      "role": "Main",
+      "record_id": "SC11030",
+      "recorded_scheme_name": "Biomanufacturing Fund",
+      "proposed_query": "biomanufacturing",
+      "rationale": "one distinctive word"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC10910",
+      "recorded_scheme_name": "Energy Bills Discount Scheme (EBDS) support for Energy and Trade Intensive Industries (ETIIs)",
+      "proposed_query": "energy bills",
+      "rationale": "contiguous phrase"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC11221",
+      "recorded_scheme_name": "Forest For the Nation",
+      "proposed_query": "Forest",
+      "rationale": "replace non-contiguous forest nation"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC10936",
+      "recorded_scheme_name": "Grange Farm, Market Rasen Supported Living Accommodation",
+      "proposed_query": "supported living",
+      "rationale": "contiguous phrase"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC11375",
+      "recorded_scheme_name": "York & North Yorkshire Combined Authority Carbon Negative Challenge Fund Subsidy Scheme",
+      "proposed_query": "carbon negative",
+      "rationale": "contiguous phrase"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC11239",
+      "recorded_scheme_name": "Toyota Lean Clusters Wales",
+      "proposed_query": "lean clusters",
+      "rationale": "contiguous phrase"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC11205",
+      "recorded_scheme_name": "City Living grant scheme",
+      "proposed_query": "city living",
+      "rationale": "retain City; it is part of the searched scheme name"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC10998",
+      "recorded_scheme_name": "iAero iFACTORe",
+      "proposed_query": "iFACTORe",
+      "rationale": "one distinctive word; not an independent activity description"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC11263",
+      "recorded_scheme_name": "RSL Loans - For newbuilds or purchase Existing Dwellings 2024-25",
+      "proposed_query": "newbuilds",
+      "rationale": "replace non-contiguous loans newbuilds"
+    },
+    {
+      "role": "Main",
+      "record_id": "SC11529",
+      "recorded_scheme_name": "Lowland Peat Water Implementation Grant",
+      "proposed_query": "lowland peat",
+      "rationale": "contiguous phrase"
+    },
+    {
+      "role": "Pilot",
+      "record_id": "SC11100",
+      "recorded_scheme_name": "Welsh Marine and Fisheries Scheme: General Funding Round",
+      "proposed_query": "Marine and Fisheries",
+      "rationale": "preserve intervening and"
+    },
+    {
+      "role": "Pilot",
+      "record_id": "SC10824",
+      "recorded_scheme_name": "Retail, Hospitality and Leisure Scheme 2023/2024",
+      "proposed_query": "Hospitality and Leisure",
+      "rationale": "preserve intervening and"
+    }
+  ]
+}

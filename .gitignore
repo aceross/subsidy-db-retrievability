@@ -4,8 +4,10 @@
 # names and reproduce the draw on their own.
 data/raw/
 
-# Saved results pages from the search run can be large; keep them locally.
+# Result pages from the search run stay local: they can be large and may show
+# recipients' names. A redacted archive is published separately (see README).
 results/pdfs/
+.venv/
 
 .DS_Store
 __pycache__/

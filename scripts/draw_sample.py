@@ -1,30 +1,43 @@
 """Reproduce the 25 September 2026 sample draw for the subsidy database retrievability study.
 
-By default the draw runs from the minimal frames in data/frames/, which carry no
-recipient names. If the raw exports are present in data/raw/, their hashes are
-checked too, and the minimal frames are checked against them.
+The draw runs from the minimal frames in data/frames/, which carry no recipient
+names, and needs only the Python standard library. Before drawing it checks the
+frames' hashes, headers, row counts, ID formats and uniqueness and status values,
+and parses every date it uses strictly: a date that cannot be read stops the run
+instead of silently excluding a record. After drawing it checks the eligible counts
+and the 35 sampled records against the record of the original draw.
+
+If the restricted sources in data/raw/ are present, it also checks their hashes,
+that the frames derive from the exports in every projected field, and that the
+list pages read in the browser agree with the standalone export. Those are
+provenance checks; they are reported separately from the draw.
 
 Rules (see the study protocol):
   Standalone awards: status Published and award date on or after 4 Jan 2023.
-  Schemes: start date and published date both on or after 4 Jan 2023.
+  Schemes: start date and published date both on or after 4 Jan 2023. Scheme status
+  (Active or Inactive) records whether a scheme is live, not whether it is
+  published; it is reported, not used.
   Each eligible list is sorted by record number, ascending, then shuffled with a
   Fisher-Yates pass driven by mulberry32(20260925). Standalone awards: first 20 =
   main sample, next 3 = pilots. Schemes: first 10 = main sample, next 2 = pilots.
 
-Run from the repository root:
     python3 scripts/draw_sample.py
-Exit status 0 means the draw reproduced exactly.
+Exit status 0 means every check passed and the draw reproduced exactly.
 """
+import csv
 import hashlib
+import re
 import sys
-from datetime import datetime
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
-import pandas as pd
+from analysis_helpers import parse_frame_date
+from make_minimal_frames import PROJECTION, frame_value
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 20260925
-CUTOFF = datetime(2023, 1, 4)
+CUTOFF = date(2023, 1, 4)
 
 FRAMES = {
     "standalone": (ROOT / "data/frames/standalone_awards_frame_20260925.csv",
@@ -40,6 +53,12 @@ RAW = {
     "standalone list pages": (ROOT / "data/raw/standalone_frame_20260925.csv",
                               "4042dd4c5f1bdce829f3c94e1e7bedca24b2bcbe1a32dcbcf3cd75917b6918aa"),
 }
+FRAME_ROWS = {"standalone": 2464, "schemes": 1559}
+ELIGIBLE = {"standalone": 2285, "schemes": 717}
+ID_COLUMN = {"standalone": "record_id", "schemes": "sc_number"}
+ID_FORMAT = {"standalone": r"\d+", "schemes": r"SC\d+"}
+STATUS_VALUES = {"standalone": {"Published", "Awaiting Approval"}, "schemes": {"Active", "Inactive"}}
+DATE_COLUMNS = {"standalone": ["awarded_date"], "schemes": ["start_date", "published_date"]}
 
 EXPECTED_STANDALONE = [12691, 14833, 52594, 12223, 13891, 69531, 22661, 10682, 68966, 12682,
                        50466, 13529, 69613, 42722, 41038, 12319, 52123, 16989, 40920, 25832,
@@ -78,16 +97,6 @@ def shuffle(items, seed):
     return arr
 
 
-def parse_date(s):
-    s = " ".join(str(s).split())
-    for fmt in ("%d %B %Y %H:%M:%S", "%d %B %Y"):
-        try:
-            return datetime.strptime(s, fmt)
-        except ValueError:
-            pass
-    return None
-
-
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -96,59 +105,136 @@ def sha256(path):
     return h.hexdigest()
 
 
-def check_hash(label, path, digest):
-    got = sha256(path)
-    same = got == digest
-    print(f"{label}: {path.relative_to(ROOT)} sha256 {'matches' if same else 'DIFFERS: ' + got}")
-    return same
+def read_rows(path, columns):
+    """Rows as dicts of strings; raises ValueError if a required column is missing."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in columns if c not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"{Path(path).name}: missing columns {missing}")
+        return list(reader)
+
+
+def load_frame(name, path=None):
+    """A validated frame: (rows, parsed dates by row, problems). Unreadable dates raise."""
+    path = path or FRAMES[name][0]
+    columns = [col for col, _ in PROJECTION[name][2]]
+    rows = read_rows(path, columns)
+    problems = []
+    if len(rows) != FRAME_ROWS[name]:
+        problems.append(f"{len(rows)} rows, expected {FRAME_ROWS[name]}")
+    ids = [r[ID_COLUMN[name]] for r in rows]
+    bad = [i for i in ids if not re.fullmatch(ID_FORMAT[name], i)]
+    if bad:
+        problems.append(f"{len(bad)} malformed IDs, for example {bad[:3]}")
+    dupes = [i for i, n in Counter(ids).items() if n > 1]
+    if dupes:
+        problems.append(f"duplicate IDs {dupes[:5]}")
+    odd = sorted({r["status"] for r in rows} - STATUS_VALUES[name])
+    if odd:
+        problems.append(f"unexpected status values {odd}; the eligibility rule needs a protocol amendment")
+    dates = []
+    for line, r in enumerate(rows, start=2):
+        try:
+            dates.append({col: parse_frame_date(r[col]) for col in DATE_COLUMNS[name]})
+        except ValueError as e:
+            raise ValueError(f"{Path(path).name} line {line}: {e}") from None
+    return rows, dates, problems
+
+
+def eligible_standalone(rows, dates):
+    return sorted(int(r["record_id"]) for r, d in zip(rows, dates)
+                  if r["status"] == "Published" and d["awarded_date"] >= CUTOFF)
+
+
+def eligible_schemes(rows, dates):
+    elig = [r for r, d in zip(rows, dates) if d["start_date"] >= CUTOFF and d["published_date"] >= CUTOFF]
+    return sorted(elig, key=lambda r: int(r["sc_number"][2:]))
+
+
+def check_derivation(name, frame_rows, export_path):
+    """Every projected field of every frame row equals the export's value under the frame rule."""
+    spec = PROJECTION[name][2]
+    export_rows = read_rows(export_path, [col for _, col in spec])
+    if len(export_rows) != len(frame_rows):
+        return False
+    return all(frow[fcol] == frame_value(fcol, erow[ecol])
+               for frow, erow in zip(frame_rows, export_rows) for fcol, ecol in spec)
+
+
+def check_list_pages(pages_path, export_path):
+    """The list pages read in the browser agree with the export: ID, recipient, award date, status, order."""
+    pages = sorted(read_rows(pages_path, ["record_id", "recipient", "date_awarded", "status", "list_page_order"]),
+                   key=lambda r: int(r["list_page_order"]))
+    export = read_rows(export_path, ["Subsidy award number", "Recipient name", "Awarded date", "Subsidy award status"])
+    if len(pages) != len(export) or len({p["record_id"] for p in pages}) != len(pages):
+        return False
+    return all((p["record_id"], p["recipient"].strip(), p["date_awarded"].strip(), p["status"].strip()) ==
+               (e["Subsidy award number"].strip(), e["Recipient name"].strip(), e["Awarded date"].strip(),
+                e["Subsidy award status"].strip()) for p, e in zip(pages, export))
 
 
 def main():
     ok = True
-    for label, (path, digest) in FRAMES.items():
-        ok &= check_hash(f"{label} frame", path, digest)
 
-    sa = pd.read_csv(FRAMES["standalone"][0], dtype=str)
-    sa["id"] = sa["record_id"].astype(int)
-    sa["awarded"] = sa["awarded_date"].map(parse_date)
-    ids = sorted(sa.loc[(sa["status"] == "Published") & (sa["awarded"] >= CUTOFF), "id"])
+    def check(label, passed, detail=""):
+        nonlocal ok
+        ok &= bool(passed)
+        print(f"  {label}: {'ok' if passed else 'FAILED'}{' (' + detail + ')' if detail else ''}")
+
+    print("Public inputs")
+    frames = {}
+    for name, (path, digest) in FRAMES.items():
+        check(f"{name} frame sha256", sha256(path) == digest, str(path.relative_to(ROOT)))
+        try:
+            rows, dates, problems = load_frame(name)
+        except ValueError as e:
+            check(f"{name} frame dates", False, str(e))
+            continue
+        statuses = ", ".join(f"{s} {n:,}" for s, n in sorted(Counter(r["status"] for r in rows).items()))
+        check(f"{name} frame structure", not problems,
+              "; ".join(problems) or f"{len(rows):,} rows, unique well-formed IDs, all dates read; {statuses}")
+        frames[name] = (rows, dates)
+    if len(frames) < 2:
+        print("DOES NOT REPRODUCE")
+        sys.exit(1)
+
+    print("Draw")
+    sa_rows, sa_dates = frames["standalone"]
+    ids = eligible_standalone(sa_rows, sa_dates)
     draw_sa = shuffle(ids, SEED)[:23]
-    print(f"standalone awards: {len(sa)} rows, {len(ids)} eligible, ID sum {sum(ids)}")
-    print("  main:", draw_sa[:20])
-    print("  pilots:", draw_sa[20:])
-    ok &= draw_sa == EXPECTED_STANDALONE
+    check("standalone eligible count", len(ids) == ELIGIBLE["standalone"],
+          f"{len(ids):,} eligible, expected {ELIGIBLE['standalone']:,}; ID sum {sum(ids)}")
+    print("    main:", draw_sa[:20])
+    print("    pilots:", draw_sa[20:])
+    check("standalone draw matches the record", draw_sa == EXPECTED_STANDALONE)
 
-    sc = pd.read_csv(FRAMES["schemes"][0], dtype=str)
-    sc["start"] = sc["start_date"].map(parse_date)
-    sc["published"] = sc["published_date"].map(parse_date)
-    sc["num"] = sc["sc_number"].str.replace(r"\D", "", regex=True).astype(int)
-    elig = sc[(sc["start"] >= CUTOFF) & (sc["published"] >= CUTOFF)].sort_values("num")
-    draw_sc = shuffle(elig["sc_number"], SEED)[:12]
-    print(f"schemes: {len(sc)} rows, {len(elig)} eligible, SC-number sum {elig['num'].sum()}")
-    print("  main:", draw_sc[:10])
-    print("  pilots:", draw_sc[10:])
-    ok &= draw_sc == EXPECTED_SCHEMES
+    sc_rows, sc_dates = frames["schemes"]
+    elig = eligible_schemes(sc_rows, sc_dates)
+    draw_sc = shuffle([r["sc_number"] for r in elig], SEED)[:12]
+    statuses = ", ".join(f"{s} {n}" for s, n in sorted(Counter(r["status"] for r in elig).items()))
+    check("schemes eligible count", len(elig) == ELIGIBLE["schemes"],
+          f"{len(elig):,} eligible, expected {ELIGIBLE['schemes']}; "
+          f"SC-number sum {sum(int(r['sc_number'][2:]) for r in elig)}; status {statuses}")
+    print("    main:", draw_sc[:10])
+    print("    pilots:", draw_sc[10:])
+    check("schemes draw matches the record", draw_sc == EXPECTED_SCHEMES)
 
     present = {k: v for k, v in RAW.items() if v[0].exists()}
-    if present:
-        for label, (path, digest) in present.items():
-            ok &= check_hash(label, path, digest)
-        if "standalone export" in present:
-            raw = pd.read_csv(present["standalone export"][0], dtype=str)
-            same = (raw["Subsidy award number"].str.strip().tolist() == sa["record_id"].tolist()
-                    and raw["Awarded date"].str.strip().tolist() == sa["awarded_date"].tolist()
-                    and raw["Subsidy award status"].str.strip().tolist() == sa["status"].tolist())
-            print(f"standalone frame derives from export: {same}")
-            ok &= same
-        if "schemes export" in present:
-            raw = pd.read_csv(present["schemes export"][0], dtype=str)
-            same = (raw["Subsidy control number"].str.strip().tolist() == sc["sc_number"].tolist()
-                    and raw["Start date"].str.strip().tolist() == sc["start_date"].tolist()
-                    and raw["Published date"].str.strip().tolist() == sc["published_date"].tolist())
-            print(f"schemes frame derives from export: {same}")
-            ok &= same
-    else:
-        print("raw exports not present; checked the minimal frames only")
+    print("Restricted sources (data/raw/): provenance, not needed for the draw")
+    if not present:
+        print("  not present; checked the public inputs only")
+    for label, (path, digest) in present.items():
+        check(f"{label} sha256", sha256(path) == digest)
+    if "standalone export" in present:
+        check("standalone frame derives from the export (all 4 fields)",
+              check_derivation("standalone", sa_rows, present["standalone export"][0]))
+    if "schemes export" in present:
+        check("schemes frame derives from the export (all 5 fields)",
+              check_derivation("schemes", sc_rows, present["schemes export"][0]))
+    if "standalone export" in present and "standalone list pages" in present:
+        check("browser list pages agree with the export (ID, recipient, award date, status, order)",
+              check_list_pages(present["standalone list pages"][0], present["standalone export"][0]))
 
     print("REPRODUCED" if ok else "DOES NOT REPRODUCE")
     sys.exit(0 if ok else 1)

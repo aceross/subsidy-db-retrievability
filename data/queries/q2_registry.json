@@ -1,0 +1,167 @@
+{
+  "status": "verified public register lookups; proposed applicability convention; no subsidy searches run",
+  "baseline_commit": "806e217b906fb156c50da289646ed2aa448cfb63",
+  "comparison_rule": "NFKC + casefold + whitespace collapse only; do not normalise punctuation, and/&, or legal suffixes",
+  "main_non_company_records_not_applicable": [
+    "14833",
+    "12223",
+    "13891",
+    "22661",
+    "13529",
+    "41038",
+    "16989",
+    "40920",
+    "25832"
+  ],
+  "pilot_non_company_records_not_applicable": [
+    "14391"
+  ],
+  "records": [
+    {
+      "role": "Main",
+      "record_id": "12691",
+      "recorded_company_number": "11462530",
+      "recorded_recipient": "Central Research Laboratory Hayes Ltd",
+      "companies_house_name": "PLUS X HOLDINGS LTD",
+      "proposed_query": "PLUS X HOLDINGS LTD",
+      "proposed_applicability": "applicable_identity_conflict",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/11462530",
+      "identity_warning": "Recorded number resolves to PLUS X HOLDINGS LTD. A separate record for CENTRAL RESEARCH LABORATORY (HAYES) LTD is 09608957. Do not silently replace the source number or attribute any failed query to name matching. These observations do not establish which entity actually received the subsidy.",
+      "additional_identity_source": "https://find-and-update.company-information.service.gov.uk/company/09608957"
+    },
+    {
+      "role": "Main",
+      "record_id": "52594",
+      "recorded_company_number": "02154540",
+      "recorded_recipient": "Post Office Limited",
+      "companies_house_name": "POST OFFICE LIMITED",
+      "proposed_query": "POST OFFICE LIMITED",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/02154540"
+    },
+    {
+      "role": "Main",
+      "record_id": "69531",
+      "recorded_company_number": "12807501",
+      "recorded_recipient": "Kellen Homes Limited",
+      "companies_house_name": "KELLEN HOMES LIMITED",
+      "proposed_query": "KELLEN HOMES LIMITED",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/12807501"
+    },
+    {
+      "role": "Main",
+      "record_id": "10682",
+      "recorded_company_number": "01389716",
+      "recorded_recipient": "WESTERNGECO LIMITED",
+      "companies_house_name": "WESTERNGECO LIMITED",
+      "proposed_query": "WESTERNGECO LIMITED",
+      "proposed_applicability": "not_applicable_identical",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/01389716"
+    },
+    {
+      "role": "Main",
+      "record_id": "68966",
+      "recorded_company_number": "13298279",
+      "recorded_recipient": "H.G. Sites (DSA4) Limited",
+      "companies_house_name": "H.G. SITES (DSA4) LIMITED",
+      "proposed_query": "H.G. SITES (DSA4) LIMITED",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/13298279"
+    },
+    {
+      "role": "Main",
+      "record_id": "12682",
+      "recorded_company_number": "SC220037",
+      "recorded_recipient": "Gairloch and Loch Ewe Action Forum",
+      "companies_house_name": "GAIRLOCH & LOCH EWE ACTION FORUM",
+      "proposed_query": "GAIRLOCH & LOCH EWE ACTION FORUM",
+      "proposed_applicability": "applicable_variant",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC220037"
+    },
+    {
+      "role": "Main",
+      "record_id": "50466",
+      "recorded_company_number": "02387333",
+      "recorded_recipient": "Lovell Partnerships Limited",
+      "companies_house_name": "LOVELL PARTNERSHIPS LIMITED",
+      "proposed_query": "LOVELL PARTNERSHIPS LIMITED",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/02387333"
+    },
+    {
+      "role": "Main",
+      "record_id": "69613",
+      "recorded_company_number": "03229045",
+      "recorded_recipient": "Wakefield District Citizens Advice Bureaux",
+      "companies_house_name": "WAKEFIELD DISTRICT CITIZENS ADVICE BUREAUX",
+      "proposed_query": "WAKEFIELD DISTRICT CITIZENS ADVICE BUREAUX",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/03229045"
+    },
+    {
+      "role": "Main",
+      "record_id": "42722",
+      "recorded_company_number": "00679960",
+      "recorded_recipient": "Harrogate (White Rose) Theatre Limited",
+      "companies_house_name": "HARROGATE(WHITE ROSE)THEATRE TRUST LIMITED",
+      "proposed_query": "HARROGATE(WHITE ROSE)THEATRE TRUST LIMITED",
+      "proposed_applicability": "applicable_variant",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/00679960"
+    },
+    {
+      "role": "Main",
+      "record_id": "12319",
+      "recorded_company_number": "06161282",
+      "recorded_recipient": "Travaux Sauvages Limited",
+      "companies_house_name": "TRAVAUX SAUVAGES LIMITED",
+      "proposed_query": "TRAVAUX SAUVAGES LIMITED",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/06161282"
+    },
+    {
+      "role": "Main",
+      "record_id": "52123",
+      "recorded_company_number": "IP30069R",
+      "recorded_recipient": "Midland Heart Limited",
+      "companies_house_name": "MIDLAND HEART LIMITED",
+      "proposed_query": "MIDLAND HEART LIMITED",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/IP30069R",
+      "note": "The IP-prefixed number resolves on Companies House. Do not classify it as invalid solely because it is not eight digits."
+    },
+    {
+      "role": "Pilot",
+      "record_id": "25887",
+      "recorded_company_number": "SC073825",
+      "recorded_recipient": "ST. Magnus Festival",
+      "companies_house_name": "ST. MAGNUS FESTIVAL",
+      "proposed_query": "ST. MAGNUS FESTIVAL",
+      "proposed_applicability": "not_applicable_case_only",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC073825"
+    },
+    {
+      "role": "Pilot",
+      "record_id": "17855",
+      "recorded_company_number": "NI042845",
+      "recorded_recipient": "Impact Network NI",
+      "companies_house_name": "IMPACT NETWORK IN COMMUNITIES NI",
+      "proposed_query": "IMPACT NETWORK IN COMMUNITIES NI",
+      "proposed_applicability": "applicable_variant",
+      "checked_date": "2026-09-27",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/NI042845"
+    }
+  ]
+}

@@ -13,6 +13,22 @@
 // 12 drawn schemes is drawn; west of UTC nothing changes. To rerun drawMain,
 // set the timezone to UTC or UK time first (TZ=UTC in Node).
 // scripts/draw_sample.py compares dates without a timezone and is not affected.
+//
+// Limits of this record (note added 27 September 2026). The code did not check
+// HTTP status codes or that a page had the expected template, so a failed or
+// changed page would have been parsed as an empty record: the 11 "empty" IDs are
+// parse results, not proven unused IDs. An unreadable 'Date awarded' gives NaN,
+// which does not count as before the cutoff, so such an award would have been
+// kept; all 35 kept awards have readable dates on or after 4 January 2023. The
+// frame loops assume fixed page counts (25 and 16). Which of the other 24
+// rejected IDs were empty and which were awarded before the cutoff was not saved
+// and cannot be recovered from today's pages.
+//
+// Any new capture needs its own script: check each response's HTTP status and
+// page template, read the pagination rather than fixing page counts, check that
+// IDs are unique and that counts match the list, parse dates as dates without a
+// timezone and treat unreadable ones as errors, log retries and start and end
+// times, and keep a modest pace that respects the service's responses.
 
 function mulberry32(a) {
   return function () {

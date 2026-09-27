@@ -1,0 +1,10 @@
+query,stratum,route,input_field,support,evidence,note
+Q1,Standalone,"""Start search"" question flow",recipient name field (record its label at preflight),Pending preflight,,
+Q2,Standalone,"""Start search"" question flow",recipient name field (record its label at preflight),Pending preflight,,
+Q3,Standalone,"""Start search"" question flow",recipient name field (record its label at preflight),Pending preflight,,
+Q4,Standalone,"""Start search"" question flow",a field labelled for the awarding authority,Pending preflight,,"If the flow has no authority field, Q4 is unsupported, not a failed search."
+Q5,Standalone,"""Start search"" question flow",a free-text field that searches award titles or descriptions,Pending preflight,,"Never type purpose text into a recipient-name box. Without such a field, Q5 is unsupported."
+S1,Schemes,Schemes list filters,scheme name box,Pending preflight,,A scheme-name box was seen in reconnaissance on 25 Sep 2026.
+S2,Schemes,Schemes list filters,scheme name box,Pending preflight,,
+S3,Schemes,Schemes list filters,scheme name box,Pending preflight,,
+S4,Schemes,Schemes list filters,authority dropdown,Pending preflight,,The dropdown listed 574 authority strings in reconnaissance on 25 Sep 2026.
