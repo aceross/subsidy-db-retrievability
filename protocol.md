@@ -50,7 +50,7 @@ Other findings:
 - **Authority names.** The schemes dropdown lists 574 authority strings. At least 12 differ only by case or punctuation ("Ceredigion County council" and "Ceredigion County Council"). Others are misspellings ("Advanced Propluslion Centre UK Limited"). Choosing one variant misses schemes filed under another.
 - **Created versus published.** One sampled award was created on 31 October 2025 and published on 6 May 2026. Four drawn IDs show "Awaiting Approval" when opened directly. Across all 2,460 published standalone awards, 35 were published later than the day they were created. Rule 98A dates the clock from when an entry "is made", which could mean either date.
 - **Recipient names.** Innovate UK entries prefix the company name with a project number ("10077190-QUEST MEAT LTD"). One Welsh entry appends an address to the name. One farm entry carries the company number 00000000.
-- **Challenges run through schemes.** Section 70(2) requires a challenge to an award under a scheme to target the scheme decision. So the clock that matters runs from standalone award entries and scheme entries, not from individual awards under schemes. Section 5 changes the sample accordingly.
+- **Challenges run through schemes.** Section 70(2) requires a challenge to an award under a scheme to target the scheme decision. So the clock that matters runs from standalone award entries and scheme entries, not from individual awards under schemes. The sampling section below changes the sample accordingly.
 
 Found while drawing the sample:
 
@@ -163,7 +163,7 @@ The headline measure is the share of sampled entries found on page 1 by each que
 - **Primary.** Page-1 hits divided by applicable records, per query type.
 - **Secondary.** Hit within five pages; median rank where found; median number of results returned.
 - **Record level.** Found by any query (Y/N); the first query that worked; failure codes for records no query found.
-- **Entry defects.** Counts of D1 to D5 flags across both samples, reported apart from search outcomes.
+- **Entry defects.** Counts of D1 to D7 flags across both samples, reported apart from search outcomes.
 - **Authority variants.** From the schemes dropdown, count strings that collapse to one name after case and punctuation are normalised, then add hand-matched spelling variants. State the method beside the number.
 - **Publication lag.** As set out in Task B.
 
