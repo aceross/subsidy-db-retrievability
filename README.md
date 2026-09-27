@@ -4,7 +4,7 @@ Can a subsidy that sits on the UK subsidy database be found by someone who does 
 
 This folder holds the data, code and coding sheet for a known-item retrieval test of the public *Search for UK subsidies* service, written up for *Underlying Drift*.
 
-- Protocol: a living document until frozen, then exported to `protocol.md` in this folder
+- Protocol: [`protocol.md`](protocol.md), a living document until frozen
 - Data collected: 25 September 2026
 - Status: sample drawn and verified; protocol not yet frozen; no searches run
 
@@ -17,6 +17,7 @@ scripts/         Python scripts to rebuild the frames, rerun the draw and rebuil
 scripts/browser/ Record of the JavaScript run in the browser on 25 Sep 2026
 coding/          Coding sheet for the search run (Task A) and the monitoring audit (Task B)
 results/         Outputs of the run; saved results pages go in results/pdfs/ (not in git)
+protocol.md      Study protocol, a living document until frozen
 SHA256SUMS       Hashes of every data file and the blank coding sheet (the frozen copy replaces it at the freeze)
 ```
 
@@ -53,10 +54,10 @@ The secondary set was drawn live from the award ID space in the browser, so it c
 
 Before the first search:
 
-1. Settle the open decisions at the end of the protocol and export it to Markdown as `protocol.md` in this folder.
-2. Finish the query cells on the coding sheet and enter the protocol export's SHA-256 on its Draw log tab. Save and close the sheet.
+1. Settle the open decisions at the end of `protocol.md`.
+2. Finish the query cells on the coding sheet and enter the SHA-256 of `protocol.md` on its Draw log tab. Save and close the sheet.
 3. Copy the sheet to `coding/subsidy_retrievability_coding_sheet_frozen.xlsx`. Never edit or re-save the copy.
-4. In `SHA256SUMS`, replace the coding sheet's line with lines for the protocol export and the frozen copy, and commit. That commit is the freeze.
+4. In `SHA256SUMS`, replace the coding sheet's line with lines for `protocol.md` and the frozen copy, and commit. That commit is the freeze.
 
 A workbook cannot hold its own hash, because typing the hash in changes the file. So the frozen copy's hash goes in `SHA256SUMS`, and onto the working sheet's Draw log tab only after the freeze commit. The working sheet then changes during the run, which is why `SHA256SUMS` lists the frozen copy instead. Until the freeze it lists the blank sheet as built, so `shasum -c SHA256SUMS` flags the working sheet once you start editing it.
 

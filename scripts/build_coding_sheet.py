@@ -37,7 +37,7 @@ THIN = Side(style="thin", color="BFBFBF")
 BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 WRAP = Alignment(wrap_text=True, vertical="top")
 
-PROTOCOL = "protocol.md in the repository, exported at the freeze"
+PROTOCOL = "protocol.md in the repository"
 SITE = "https://prod-transparency-db-publicsearch-portal-deploy.azurewebsites.net"
 
 # ---------- data transcribed from the database, 25 Sep 2026 ----------
@@ -552,7 +552,7 @@ log = [
  ("Secondary set", f"Uniform draws from award IDs 1 to 69,725 (IDs above 69,725 returned empty pages on 25 Sep 2026). 63 IDs drawn: 11 empty, 4 Awaiting Approval ({', '.join(map(str, AWAITING))}), 13 awarded before 4 Jan 2023. 35 kept."),
  ("Secondary draw order", "All 63 IDs drawn, in order, regenerated from the seed; the build checks them against the kept and Awaiting Approval IDs. K = kept, with its Seq on the Secondary awards tab; AA = Awaiting Approval; x = empty or awarded before 4 Jan 2023 (which of the two was not recorded). " + draw_order + "."),
  ("Frames saved to repo", "data/raw/: standaloneawards_export_20260925.csv (official export, 2,464 rows, 30 fields), SHA-256 fe64e1fd2847ed919896db5823de7fe2e2c1a4e54d621149e754eb2232d5960b; subsidyschemes_export_20260925.csv (official export, 1,559 rows, 21 fields), SHA-256 304274f8744c4b9aaab994d85e96d4f762530c9087d03f18dcc3b3888f1a3372; standalone_frame_20260925.csv (list pages as read in the browser), SHA-256 4042dd4c5f1bdce829f3c94e1e7bedca24b2bcbe1a32dcbcf3cd75917b6918aa, identical to the export on record number, recipient, award date and status. data/frames/: minimal frames without names, built by scripts/make_minimal_frames.py. scripts/draw_sample.py reproduces all 35 sampled records in order from either. Every sampled field in this sheet matches the exports."),
- ("Protocol export SHA-256 (enter before the freeze)", None),
+ ("protocol.md SHA-256 (enter before the freeze)", None),
  ("Frozen copy SHA-256, from SHA256SUMS (enter after the freeze commit)", None),
  ("Run start (date and time)", None),
  ("Run end (date and time)", None),
