@@ -1,0 +1,135 @@
+Verification record, 27 September 2026
+Commit 0ab071d1364a56b4205e7fbade455efe643eee1c (branch review-v2)
+Environment: Python 3.14.7 | openpyxl 3.1.5 | et-xmlfile 2.0.0; macOS
+
+== Working copy, with the restricted raw exports present ==
+
+$ shasum -a 256 -c SHA256SUMS
+data/frames/standalone_awards_frame_20260925.csv: OK
+data/frames/schemes_frame_20260925.csv: OK
+data/sample/standalone_records.csv: OK
+data/sample/scheme_records.csv: OK
+data/sample/award_texts.csv: OK
+data/sample/secondary_records.csv: OK
+data/sample/secondary_draws.csv: OK
+[exit status 0]
+
+$ shasum -a 256 -c SHA256SUMS.restricted
+data/raw/standalone_frame_20260925.csv: OK
+data/raw/standaloneawards_export_20260925.csv: OK
+data/raw/subsidyschemes_export_20260925.csv: OK
+[exit status 0]
+
+$ python3 scripts/draw_sample.py
+Public inputs
+  standalone frame sha256: ok (data/frames/standalone_awards_frame_20260925.csv)
+  standalone frame structure: ok (2,464 rows, unique well-formed IDs, all dates read; Awaiting Approval 4, Published 2,460)
+  schemes frame sha256: ok (data/frames/schemes_frame_20260925.csv)
+  schemes frame structure: ok (1,559 rows, unique well-formed IDs, all dates read; Active 1,366, Inactive 193)
+Draw
+  standalone eligible count: ok (2,285 eligible, expected 2,285; ID sum 74699373)
+    main: [12691, 14833, 52594, 12223, 13891, 69531, 22661, 10682, 68966, 12682, 50466, 13529, 69613, 42722, 41038, 12319, 52123, 16989, 40920, 25832]
+    pilots: [14391, 25887, 17855]
+  standalone draw matches the record: ok
+  schemes eligible count: ok (717 eligible, expected 717; SC-number sum 8050377; status Active 641, Inactive 76)
+    main: ['SC11030', 'SC10910', 'SC11221', 'SC10936', 'SC11375', 'SC11239', 'SC11205', 'SC10998', 'SC11263', 'SC11529']
+    pilots: ['SC11100', 'SC10824']
+  schemes draw matches the record: ok
+Restricted sources (data/raw/): provenance, not needed for the draw
+  standalone export sha256: ok
+  schemes export sha256: ok
+  standalone list pages sha256: ok
+  standalone frame derives from the export (all 4 fields): ok
+  schemes frame derives from the export (all 5 fields): ok
+  browser list pages agree with the export (ID, recipient, award date, status, order): ok
+REPRODUCED
+[exit status 0]
+
+$ python3 scripts/make_minimal_frames.py
+standalone frame: 2464 rows rebuilt from the export; byte-identical to data/frames/standalone_awards_frame_20260925.csv
+schemes frame: 1559 rows rebuilt from the export; byte-identical to data/frames/schemes_frame_20260925.csv
+[exit status 0]
+
+$ python3 scripts/build_registers.py
+data/sample/standalone_records.csv: matches a fresh build
+data/sample/scheme_records.csv: matches a fresh build
+data/sample/award_texts.csv: matches a fresh build
+data/sample/secondary_draws.csv: matches a fresh build
+data/queries/query_register.csv: matches a fresh build
+[exit status 0]
+
+$ python3 -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 88 tests in 9.187s
+OK
+[exit status 0]
+
+== Standard-library scripts under other Python versions (last line of each) ==
+
+$ Python 3.9.6: python3 scripts/draw_sample.py
+REPRODUCED
+[exit status 0]
+
+$ Python 3.9.6: python3 scripts/make_minimal_frames.py
+schemes frame: 1559 rows rebuilt from the export; byte-identical to data/frames/schemes_frame_20260925.csv
+[exit status 0]
+
+$ Python 3.9.6: python3 scripts/build_registers.py
+data/queries/query_register.csv: matches a fresh build
+[exit status 0]
+
+$ Python 3.12.14: python3 scripts/draw_sample.py
+REPRODUCED
+[exit status 0]
+
+$ Python 3.12.14: python3 scripts/make_minimal_frames.py
+schemes frame: 1559 rows rebuilt from the export; byte-identical to data/frames/schemes_frame_20260925.csv
+[exit status 0]
+
+$ Python 3.12.14: python3 scripts/build_registers.py
+data/queries/query_register.csv: matches a fresh build
+[exit status 0]
+
+== Clean clone of the branch, without data/raw/ ==
+
+$ sha256sum -c SHA256SUMS (shasum on macOS)
+data/frames/standalone_awards_frame_20260925.csv: OK
+data/frames/schemes_frame_20260925.csv: OK
+data/sample/standalone_records.csv: OK
+data/sample/scheme_records.csv: OK
+data/sample/award_texts.csv: OK
+data/sample/secondary_records.csv: OK
+data/sample/secondary_draws.csv: OK
+[exit status 0]
+
+$ python3 scripts/draw_sample.py
+Public inputs
+  standalone frame sha256: ok (data/frames/standalone_awards_frame_20260925.csv)
+  standalone frame structure: ok (2,464 rows, unique well-formed IDs, all dates read; Awaiting Approval 4, Published 2,460)
+  schemes frame sha256: ok (data/frames/schemes_frame_20260925.csv)
+  schemes frame structure: ok (1,559 rows, unique well-formed IDs, all dates read; Active 1,366, Inactive 193)
+Draw
+  standalone eligible count: ok (2,285 eligible, expected 2,285; ID sum 74699373)
+    main: [12691, 14833, 52594, 12223, 13891, 69531, 22661, 10682, 68966, 12682, 50466, 13529, 69613, 42722, 41038, 12319, 52123, 16989, 40920, 25832]
+    pilots: [14391, 25887, 17855]
+  standalone draw matches the record: ok
+  schemes eligible count: ok (717 eligible, expected 717; SC-number sum 8050377; status Active 641, Inactive 76)
+    main: ['SC11030', 'SC10910', 'SC11221', 'SC10936', 'SC11375', 'SC11239', 'SC11205', 'SC10998', 'SC11263', 'SC11529']
+    pilots: ['SC11100', 'SC10824']
+  schemes draw matches the record: ok
+Restricted sources (data/raw/): provenance, not needed for the draw
+  not present; checked the public inputs only
+REPRODUCED
+[exit status 0]
+
+$ python3 scripts/build_registers.py
+data/raw/ not present: sample register checked against the public frames, not rebuilt
+data/sample/secondary_draws.csv: matches a fresh build
+data/queries/query_register.csv: matches a fresh build
+[exit status 0]
+
+$ python3 -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 88 tests in 8.520s
+OK (skipped=3)
+[exit status 0]
