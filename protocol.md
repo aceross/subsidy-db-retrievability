@@ -13,7 +13,7 @@ It runs two tasks on the public *Search for UK subsidies* service:
 
 Out of scope: whether the database is complete, whether any authority met its upload duty, why so few challenges are brought, and whether any defect is "minor" in law.
 
-Output: one post for *Underlying Drift*. The protocol, sample IDs, query sheet and results are published alongside it.
+Output: one post for Substack. The protocol, sample IDs, query sheet and results are published alongside it.
 
 ## Legal frame
 
