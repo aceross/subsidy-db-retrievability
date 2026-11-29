@@ -32,6 +32,10 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
 from analysis_helpers import parse_frame_date
 from make_minimal_frames import PROJECTION, frame_value
 

@@ -26,6 +26,10 @@ import re
 import sys
 from pathlib import Path
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
 from analysis_helpers import (is_contiguous_name_query, is_verbatim_phrase, parse_frame_date,
                               same_query, shorten_award_name, shorten_scheme_name)
 from draw_sample import EXPECTED_SCHEMES, EXPECTED_STANDALONE, FRAMES, RAW, SEED, mulberry32, read_rows

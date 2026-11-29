@@ -19,6 +19,10 @@ import sys
 from datetime import date
 from pathlib import Path
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
@@ -28,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / "data" / "sample"
 QUERIES = ROOT / "data" / "queries"
 FREEZE_MANIFEST = ROOT / "freeze" / "FREEZE_MANIFEST.sha256"
-SITE = "https://prod-transparency-db-publicsearch-portal-deploy.azurewebsites.net"
+SITE = "https://searchforuksubsidies.beis.gov.uk"
 PROTOCOL = "protocol.md in the repository"
 Z95 = 1.959963984540054
 
@@ -213,22 +217,22 @@ def build():
     # ---------------- Observations ----------------
     wo = wb.create_sheet(OBS)
     title(wo, "Observations: one row per record and query (Task A)",
-          "Standalone awards go through the \"Start search\" question flow; schemes through the schemes list filters. Rows 5-7 are worked examples.")
+          "Standalone awards go through /awards (\"Keyword or SC number\" and \"Public Authority\"); schemes through /schemes. Rows 5-7 are worked examples.")
     head(wo, HEADER_ROW, OBS_COLS)
     examples = [
         {"record_id": "99999", "k": "ex", "query": "Q1", "literal_query": "Example Widgets Ltd", "role": "Example",
-         "stratum": "Standalone", "query_order": "1", "route": "\"Start search\" question flow", "input_field": "recipient name",
+         "stratum": "Standalone", "query_order": "1", "route": "Search for subsidy awards (/awards)", "input_field": "Keyword or SC number (#keyword-input)",
          "applicability": "Applicable", "applicability_reason": "", "route_support": "Supported", "approval_status": "approved",
-         "identity_warning": "", "inputs": ["Found p1", 1, 3, 14, 1, 10, "Newest entry first (unlabelled)",
-                                            "2026-10-01 10:02 BST", "run01_99999_Q1_p01.pdf", ""]},
+         "identity_warning": "", "inputs": ["Found p1", 1, 3, 14, 1, 10, "Published date, newest first",
+                                            "2026-10-01 10:02 UTC", "run01_99999_Q1_p01.pdf", ""]},
         {"record_id": "99999", "k": "ex", "query": "Q2", "literal_query": "EXAMPLE WIDGETS LIMITED", "role": "Example",
-         "stratum": "Standalone", "query_order": "2", "route": "\"Start search\" question flow", "input_field": "recipient name",
+         "stratum": "Standalone", "query_order": "2", "route": "Search for subsidy awards (/awards)", "input_field": "Keyword or SC number (#keyword-input)",
          "applicability": "Applicable", "applicability_reason": "", "route_support": "Supported", "approval_status": "approved",
-         "identity_warning": "", "inputs": ["Not found in cap", None, None, 212, 5, 10, "Newest entry first (unlabelled)",
-                                            "2026-10-01 10:05 BST",
+         "identity_warning": "", "inputs": ["Not found in cap", None, None, 212, 5, 10, "Published date, newest first",
+                                            "2026-10-01 10:05 UTC",
                                             "; ".join(f"run01_99999_Q2_p0{p}.pdf" for p in range(1, 6)), "F1"]},
         {"record_id": "99999", "k": "ex", "query": "Q5", "literal_query": "widget factory", "role": "Example",
-         "stratum": "Standalone", "query_order": "5", "route": "\"Start search\" question flow",
+         "stratum": "Standalone", "query_order": "5", "route": "Search for subsidy awards (/awards)",
          "input_field": "a free-text field that searches award titles or descriptions", "applicability": "Applicable",
          "applicability_reason": "", "route_support": "Unsupported", "approval_status": "approved", "identity_warning": "",
          "inputs": [None] * 10},

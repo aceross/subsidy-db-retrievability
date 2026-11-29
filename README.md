@@ -6,7 +6,8 @@ This folder holds the data, code and coding sheet for a known-item retrieval tes
 
 - Protocol: [`protocol.md`](protocol.md), version 2, a working draft until frozen; design decisions in [`DECISIONS.md`](DECISIONS.md)
 - Data collected: 25 September 2026
-- Status: sample drawn and verified; protocol version 2 adopted on 27 September 2026; route preflight, pilots and freeze still to come; no searches run
+- Status: sample drawn and verified; Q5 and Q4/S4 queries approved (0 drafts remaining); route preflight (`docs/route_specification.md`) and five pilots completed on 29 November 2026 under the portal's newly launched `"Improved search"` UI (`https://searchforuksubsidies.beis.gov.uk/`); ready for protocol freeze and main run; no main searches run
+- Pre-freeze verification and closure record: [`CLOSURE_LOG.md`](CLOSURE_LOG.md)
 
 ## Layout
 
@@ -18,7 +19,7 @@ data/raw/              Official list exports and the list pages read in the brow
 data/frames/           Minimal sampling frames: record numbers, dates and status only
 data/sample/           Sample register: the 35 sampled records, their titles and descriptions, the secondary set and its draws
 data/queries/          Query register and its sources: Companies House names, Q5 decisions, S3 literals, authority names, routes
-scripts/               The draw, frames, registers, coding sheet, export and freeze scripts, and the shared rules
+scripts/               The draw, frames, registers, coding sheet, export, freeze and figure scripts, and the shared rules
 scripts/browser/       Record of the JavaScript run in the browser on 25 Sep 2026
 coding/                Working coding sheet, generated from the registers
 tests/                 Tests
@@ -78,12 +79,11 @@ It checks every observation against the register and its evidence, and writes `r
 
 ## From here to the main run
 
-1. Route preflight, with pilot records only: complete `docs/route_specification.md` and set each query's support in `data/queries/routes.csv`.
-2. Approve or retire each Q5 draft in `data/queries/q5_decisions.json`, and confirm the Q4 and S4 names in `data/queries/authority_names.csv`, settling the two choices listed at the end of the protocol.
-3. Rebuild the registers (`--write`) and a blank sheet (`--force`).
-4. Run the five pilots. If they lead to amendments, record them, rebuild the registers, and build a new sheet at a new path for the main run; the pilot sheet stays as the pilot record.
-5. Freeze (below), then run the main records in draw order.
-6. Export with `--final`, and publish the redacted evidence archive.
+The Q5 phrases (`data/queries/q5_decisions.json`) and Q4/S4 authority labels (`data/queries/authority_names.csv`) were approved on 24 November 2026 (0 draft queries remaining). On 29 November 2026, route preflight (`docs/route_specification.md`, `data/queries/routes.csv`) and the five pilot runs (`14391`, `25887`, `17855`, `SC11100`, `SC10824`) were completed under the redesigned `/awards` and `/schemes` `"Improved search"` UI, with pilot observations recorded in `coding/subsidy_retrievability_coding_sheet.xlsx` and PDFs in `results/pdfs/`. Remaining steps:
+
+1. Freeze (below): commit the pre-freeze working tree, set `Status: frozen` in `protocol.md`, run `python3 scripts/freeze_inputs.py`, commit `freeze/`, and publish `freeze/FREEZE_MANIFEST.sha256` with an independently verifiable timestamp.
+2. Run the 30 main records in draw order (anchoring Task B's lag table to the 25 Sep 2026 snapshot while dating Task A and the live Task B interface audit/export demonstrations to the execution date), plus the H5 alias diagnostic and secondary `"Standalone award"` checks on `/awards` misses with `total_results > 50`.
+3. Export with `--final`, render the retrieval figure (`scripts/figure.py`, requiring `matplotlib >= 3.11.2` and sibling `../figure_style/plot_setup.py`), and publish the redacted evidence archive and clean release repository.
 
 ## Freezing the protocol
 
@@ -109,8 +109,8 @@ python3 -m unittest discover -s tests
 
 The tests cover the query rules, the draw and frames, the registers, the coding sheet's formulas (evaluated against the Python rules by a small evaluator in `tests/xlsx_formulas.py`), the export, the checksum manifests and privacy. Tests that need `data/raw/` are skipped without it. An optional CI job (`.github/workflows/tests.yml`) runs the public checks and the tests on every push.
 
-Tested on 27 September 2026 with Python 3.14.7 and openpyxl 3.1.5 (et-xmlfile 2.0.0), the versions pinned in `requirements.txt`. The draw, frame and register scripts need only the standard library and were also run under Python 3.9.6 and 3.12.14. The terminal output is in [`docs/verification_20260927.txt`](docs/verification_20260927.txt).
+Tested on 27 September 2026 with Python 3.14.7 and openpyxl 3.1.5 (et-xmlfile 2.0.0), the versions pinned in `requirements.txt`, and re-verified on 24 November 2026 with Python 3.14.10 (including `-I` isolated-mode execution across scripts and all 90 unit tests). The draw, frame and register scripts need only the standard library and were also run under Python 3.9.6 and 3.12.14. The 27 September terminal output is in [`docs/verification_20260927.txt`](docs/verification_20260927.txt).
 
 ## Data sources and handling
 
-The exports come from the *Search for UK subsidies* service, run by the Department for Business, Innovation, Science and Trade. Check the service's licence terms before publishing the raw exports. They name every recipient, including some sole traders, which is why `data/raw/` is excluded from git by default. The post itself names no individuals or family partnerships.
+The exports come from the *Search for UK subsidies* service, run by the Department for Business, Innovation, Science and Trade (portal privacy notice still refers to DBT). While the portal footer carries the Open Government Licence v3.0 / Crown copyright, the service's privacy notice confirms it publishes names of sole traders as well as businesses (personal data is outside OGL v3.0). Raw exports in `data/raw/` therefore remain excluded from git by default, and the post and public files name no individuals or family partnerships.

@@ -74,6 +74,21 @@ class DrawTests(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertIn("REPRODUCED", out.stdout)
 
+    def test_scripts_run_in_isolated_mode(self):
+        for script in ("scripts/draw_sample.py", "scripts/build_registers.py"):
+            with self.subTest(script=script):
+                out = run("-I", script)
+                self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        for script in ("scripts/make_minimal_frames.py", "scripts/build_coding_sheet.py", "scripts/export_outcomes.py"):
+            with self.subTest(script=script):
+                out = run("-I", script, "--help")
+                self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
+    @unittest.skipUnless(RAW_PRESENT, "restricted sources not present")
+    def test_make_minimal_frames_runs_in_isolated_mode(self):
+        out = run("-I", "scripts/make_minimal_frames.py")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
     @unittest.skipUnless(RAW_PRESENT, "restricted sources not present")
     def test_frames_derive_from_exports_in_every_field(self):
         for name, label in (("standalone", "standalone export"), ("schemes", "schemes export")):

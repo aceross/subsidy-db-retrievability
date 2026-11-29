@@ -31,6 +31,10 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
 from openpyxl import load_workbook
 
 from analysis_helpers import (found_by_any, observation_problems, observation_status, paired_counts,
