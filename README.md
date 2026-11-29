@@ -4,15 +4,15 @@ Can a subsidy that sits on the UK subsidy database be found by someone who does 
 
 This folder holds the data, code and coding sheet for a known-item retrieval test of the public *Search for UK subsidies* service, written up for *Underlying Drift*.
 
-- Protocol: [`protocol.md`](protocol.md), version 2, a working draft until frozen; design decisions in [`DECISIONS.md`](DECISIONS.md)
-- Data collected: 25 September 2026
-- Status: sample drawn and verified; Q5 and Q4/S4 queries approved (0 drafts remaining); route preflight (`docs/route_specification.md`) and five pilots completed on 29 November 2026 under the portal's newly launched `"Improved search"` UI (`https://searchforuksubsidies.beis.gov.uk/`); ready for protocol freeze and main run; no main searches run
-- Pre-freeze verification and closure record: [`CLOSURE_LOG.md`](CLOSURE_LOG.md)
+- Protocol: [`protocol.md`](protocol.md), version 2 (`Status: frozen.` at release [`freeze-20261129`](https://github.com/aceross/subsidy-db-retrievability/releases/tag/freeze-20261129)); design decisions in [`DECISIONS.md`](DECISIONS.md)
+- Data collected: 25 September 2026 (baseline frames & sample); 29 November 2026 (live portal preflight, pilots, main battery, H5 diagnostic, Task B audit & export demos on `"Improved search"` at `https://searchforuksubsidies.beis.gov.uk/`)
+- Status: completed; main run, H5 diagnostic, Task B audit, `--final` exports (`results/`), retrieval figure (`figures/fig1_retrieval.png`), and Substack draft (`draft_20261129.md`) complete
+- Verification and issue-closure record: [`CLOSURE_LOG.md`](CLOSURE_LOG.md)
 
 ## Layout
 
 ```
-protocol.md            Study protocol, version 2 (working draft until frozen)
+protocol.md            Study protocol, version 2 (frozen at release freeze-20261129)
 DECISIONS.md           Decision log
 docs/                  Protocol version 1, the 25 Sep reconnaissance, the route specification, the data dictionary
 data/raw/              Official list exports and the list pages read in the browser (restricted, not in git: they name recipients)
@@ -21,10 +21,12 @@ data/sample/           Sample register: the 35 sampled records, their titles and
 data/queries/          Query register and its sources: Companies House names, Q5 decisions, S3 literals, authority names, routes
 scripts/               The draw, frames, registers, coding sheet, export, freeze and figure scripts, and the shared rules
 scripts/browser/       Record of the JavaScript run in the browser on 25 Sep 2026
-coding/                Working coding sheet, generated from the registers
+coding/                Populated coding sheet, generated from the registers and completed during the 29 Nov 2026 run
 tests/                 Tests
-results/               Outputs of the run; result pages go in results/pdfs/ (not in git)
-freeze/                Written at the freeze: the manifest of frozen inputs
+results/               Final exported outcomes (observations, summary, H5 alias diagnostic, evidence manifest); PDFs stay local in results/pdfs/
+figures/               Rendered retrieval rate figure (fig1_retrieval.png)
+freeze/                Frozen input manifest (FREEZE_MANIFEST.sha256) and commit metadata (FREEZE.md)
+draft_20261129.md      Write-up draft for Underlying Drift
 SHA256SUMS             Hashes of the public inputs
 SHA256SUMS.restricted  Hashes of the raw exports in data/raw/
 ```
@@ -77,13 +79,11 @@ python3 scripts/export_outcomes.py --workbook coding/subsidy_retrievability_codi
 
 It checks every observation against the register and its evidence, and writes `results/observations.csv`, `summary.md`, `summary.json` and `evidence_manifest.csv`. Add `--final` for the final figures; it refuses while any main query is unrun, a draft query remains, or the inputs are not frozen.
 
-## From here to the main run
+## Completed run and outputs
 
-The Q5 phrases (`data/queries/q5_decisions.json`) and Q4/S4 authority labels (`data/queries/authority_names.csv`) were approved on 24 November 2026 (0 draft queries remaining). On 29 November 2026, route preflight (`docs/route_specification.md`, `data/queries/routes.csv`) and the five pilot runs (`14391`, `25887`, `17855`, `SC11100`, `SC10824`) were completed under the redesigned `/awards` and `/schemes` `"Improved search"` UI, with pilot observations recorded in `coding/subsidy_retrievability_coding_sheet.xlsx` and PDFs in `results/pdfs/`. Remaining steps:
-
-1. Freeze (below): commit the pre-freeze working tree, set `Status: frozen` in `protocol.md`, run `python3 scripts/freeze_inputs.py`, commit `freeze/`, and publish `freeze/FREEZE_MANIFEST.sha256` with an independently verifiable timestamp.
-2. Run the 30 main records in draw order (anchoring Task B's lag table to the 25 Sep 2026 snapshot while dating Task A and the live Task B interface audit/export demonstrations to the execution date), plus the H5 alias diagnostic and secondary `"Standalone award"` checks on `/awards` misses with `total_results > 50`.
-3. Export with `--final`, render the retrieval figure (`scripts/figure.py`, requiring `matplotlib >= 3.11.2` and sibling `../figure_style/plot_setup.py`), and publish the redacted evidence archive and clean release repository.
+1. **Pre-run freeze (`freeze-20261129`):** After closing pre-freeze gates (`S009`–`S010`) and committing the pre-freeze tree (`3d08994`), `scripts/freeze_inputs.py` hashed all 17 immutable inputs into `freeze/FREEZE_MANIFEST.sha256` (manifest SHA-256 `35d8f4a4aaf452c5fd894eb6082491b05dded079806b450bd39ce00846c22882`) at freeze commit `3480efe`. The manifest and `freeze/FREEZE.md` were published on GitHub at [`freeze-20261129`](https://github.com/aceross/subsidy-db-retrievability/releases/tag/freeze-20261129) (`publishedAt: 2026-11-29T05:55:15Z`) prior to executing any main query.
+2. **Main audit and diagnostics (29 November 2026, `05:56–06:23 UTC`):** Executed all 104 applicable main queries (`run017`–`run120`), 11 secondary `"Standalone award"` checks on `/awards` misses with `total_results > 50`, live record check on `/award/?award=52123`, the `H5` authority-alias diagnostic (`results/h5_aliases.json`, `results/h5_aliases.md`), live Task B monitoring checklist across `/`, `/privacy`, `/awards`, `/schemes` and `/mfaawards`, and two timed CSV export demonstrations. All 23 standalone and 12 scheme sampled records matched live 29 November exports without modification.
+3. **Final export, figure and draft:** `scripts/export_outcomes.py --final` verified all 120 main and pilot observations (`0` problems, `209` PDFs hashed, `0` unreferenced) and wrote `results/observations.csv`, `results/summary.md`, `results/summary.json`, and `results/evidence_manifest.csv`. `scripts/figure.py` rendered [`figures/fig1_retrieval.png`](figures/fig1_retrieval.png), and the Substack draft is in [`draft_20261129.md`](draft_20261129.md).
 
 ## Freezing the protocol
 
@@ -96,7 +96,7 @@ The coding sheet is not an input and is not hashed; it changes during the run. I
 
 ## Evidence and privacy
 
-Result pages are saved in `results/pdfs/` as `runNN_<record>_<query>_pNN.pdf`. They stay local because they may show names; `results/evidence_manifest.csv` lists each with its SHA-256. A redacted archive of the evidence will be published separately; it has not been published yet, and its location will be given here.
+Result pages (`209` PDFs: `32` pilot and `177` main) are saved in `results/pdfs/` as `runNN_<record>_<query>_pNN.pdf`. They stay local because they may show names of individuals or sole traders; `results/evidence_manifest.csv` lists each file with its query metadata and SHA-256. A redacted archive of those PDFs is not hosted in this repository yet and remains local until published separately.
 
 Record IDs are linkable to public records: leaving names out does not make the data anonymous. No individual or family partnership is named in the post or in any public file. Before release, review the evidence archive and this repository's history; a clean release repository is preferred to making this working history public.
 
@@ -109,7 +109,7 @@ python3 -m unittest discover -s tests
 
 The tests cover the query rules, the draw and frames, the registers, the coding sheet's formulas (evaluated against the Python rules by a small evaluator in `tests/xlsx_formulas.py`), the export, the checksum manifests and privacy. Tests that need `data/raw/` are skipped without it. An optional CI job (`.github/workflows/tests.yml`) runs the public checks and the tests on every push.
 
-Tested on 27 September 2026 with Python 3.14.7 and openpyxl 3.1.5 (et-xmlfile 2.0.0), the versions pinned in `requirements.txt`, and re-verified on 24 November 2026 with Python 3.14.10 (including `-I` isolated-mode execution across scripts and all 90 unit tests). The draw, frame and register scripts need only the standard library and were also run under Python 3.9.6 and 3.12.14. The 27 September terminal output is in [`docs/verification_20260927.txt`](docs/verification_20260927.txt).
+Tested on 27 September 2026 with Python 3.14.7 and openpyxl 3.1.5 (et-xmlfile 2.0.0), the versions pinned in `requirements.txt`, and re-verified on 24 November and 29 November 2026 with Python 3.14.10 (including `-I` isolated-mode execution across scripts, frozen manifest checks, `--final` outcome validation, and all 90 unit tests). The draw, frame and register scripts need only the standard library and were also run under Python 3.9.6 and 3.12.14. The 27 September terminal output is in [`docs/verification_20260927.txt`](docs/verification_20260927.txt).
 
 ## Data sources and handling
 

@@ -1,0 +1,164 @@
+record_id,role,stratum,k,query,literal_query,applicability,route_support,outcome,page_found,rank,total_results,pages_inspected,page_size,ordering,observed_at,evidence,annotations,status_page1,status_within5
+12691,Main,Standalone,1,Q1,Central Research Laboratory Hayes Ltd,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:56 UTC,run017_12691_Q1_p01.pdf,,Y,Y
+12691,Main,Standalone,1,Q2,PLUS X HOLDINGS LTD,Applicable,Supported,Not found in cap,,,1,1,10,"Published date, newest first",2026-11-29 05:56 UTC,run018_12691_Q2_p01.pdf,F1; identity conflict warning (CH 11462530 resolves to PLUS X HOLDINGS LTD),N,N
+12691,Main,Standalone,1,Q3,Central Research Laboratory Hayes,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:56 UTC,run019_12691_Q3_p01.pdf,,Y,Y
+12691,Main,Standalone,1,Q4,Greater London Authority,Applicable,Supported,Not found in cap,,,522,5,10,"Published date, newest first",2026-11-29 05:56 UTC,run020_12691_Q4_p01.pdf; run020_12691_Q4_p02.pdf; run020_12691_Q4_p03.pdf; run020_12691_Q4_p04.pdf; run020_12691_Q4_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (79 results, p3, rank 23)",N,N
+12691,Main,Standalone,1,Q5,,NA,Supported,,,,,,,,,,,NA,NA
+14833,Main,Standalone,2,Q1,54North Homes,Applicable,Supported,Found p1,1,2,3,1,10,"Published date, newest first",2026-11-29 05:57 UTC,run021_14833_Q1_p01.pdf,,Y,Y
+14833,Main,Standalone,2,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+14833,Main,Standalone,2,Q3,54North Homes,NA,Supported,,,,,,,,,,,NA,NA
+14833,Main,Standalone,2,Q4,Leeds City Council,Applicable,Supported,Found p2-5,2,11,15,2,10,"Published date, newest first",2026-11-29 05:57 UTC,run022_14833_Q4_p01.pdf; run022_14833_Q4_p02.pdf,,N,Y
+14833,Main,Standalone,2,Q5,affordable homes,Applicable,Supported,Not found in cap,,,6056,5,10,"Published date, newest first",2026-11-29 05:57 UTC,run023_14833_Q5_p01.pdf; run023_14833_Q5_p02.pdf; run023_14833_Q5_p03.pdf; run023_14833_Q5_p04.pdf; run023_14833_Q5_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (44 results, p4, rank 37)",N,N
+52594,Main,Standalone,3,Q1,Post Office Limited,Applicable,Supported,Found p1,1,4,19,1,10,"Published date, newest first",2026-11-29 05:57 UTC,run024_52594_Q1_p01.pdf,,Y,Y
+52594,Main,Standalone,3,Q2,POST OFFICE LIMITED,NA,Supported,,,,,,,,,,,NA,NA
+52594,Main,Standalone,3,Q3,Post Office,Applicable,Supported,Found p1,1,7,162,1,10,"Published date, newest first",2026-11-29 05:57 UTC,run025_52594_Q3_p01.pdf,,Y,Y
+52594,Main,Standalone,3,Q4,Department for Business and Trade,Applicable,Supported,Not found in cap,,,536,5,10,"Published date, newest first",2026-11-29 05:58 UTC,run026_52594_Q4_p01.pdf; run026_52594_Q4_p02.pdf; run026_52594_Q4_p03.pdf; run026_52594_Q4_p04.pdf; run026_52594_Q4_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (16 results, p1, rank 5)",N,N
+52594,Main,Standalone,3,Q5,Remediation Unit,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:58 UTC,run027_52594_Q5_p01.pdf,,Y,Y
+12223,Main,Standalone,4,Q1,Adastra Hall Hassocks Community Association,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:58 UTC,run028_12223_Q1_p01.pdf,,Y,Y
+12223,Main,Standalone,4,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+12223,Main,Standalone,4,Q3,Adastra Hall Hassocks Community Association,NA,Supported,,,,,,,,,,,NA,NA
+12223,Main,Standalone,4,Q4,Mid Sussex District Council,Applicable,Supported,Found p1,1,3,4,1,10,"Published date, newest first",2026-11-29 05:58 UTC,run029_12223_Q4_p01.pdf,,Y,Y
+12223,Main,Standalone,4,Q5,village hall,Applicable,Supported,Found p2-5,2,16,16,2,10,"Published date, newest first",2026-11-29 05:58 UTC,run030_12223_Q5_p01.pdf; run030_12223_Q5_p02.pdf,,N,Y
+13891,Main,Standalone,5,Q1,The Penllergaer Trust,Applicable,Supported,Found p1,1,2,2,1,10,"Published date, newest first",2026-11-29 05:59 UTC,run031_13891_Q1_p01.pdf,,Y,Y
+13891,Main,Standalone,5,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+13891,Main,Standalone,5,Q3,The Penllergaer Trust,NA,Supported,,,,,,,,,,,NA,NA
+13891,Main,Standalone,5,Q4,Swansea Council,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 05:59 UTC,run032_13891_Q4_p01.pdf,F1; D5; canonical label 'Swansea Council' absent from Public Authority dropdown,N,N
+13891,Main,Standalone,5,Q5,disconnected with nature,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:59 UTC,run033_13891_Q5_p01.pdf,,Y,Y
+69531,Main,Standalone,6,Q1,Kellen Homes Limited,Applicable,Supported,Found p1,1,1,5,1,10,"Published date, newest first",2026-11-29 06:00 UTC,run034_69531_Q1_p01.pdf,,Y,Y
+69531,Main,Standalone,6,Q2,KELLEN HOMES LIMITED,NA,Supported,,,,,,,,,,,NA,NA
+69531,Main,Standalone,6,Q3,Kellen Homes,Applicable,Supported,Found p1,1,1,6,1,10,"Published date, newest first",2026-11-29 06:00 UTC,run035_69531_Q3_p01.pdf,,Y,Y
+69531,Main,Standalone,6,Q4,Greater Manchester Combined Authority,Applicable,Supported,Found p2-5,5,42,270,5,10,"Published date, newest first",2026-11-29 06:00 UTC,run036_69531_Q4_p01.pdf; run036_69531_Q4_p02.pdf; run036_69531_Q4_p03.pdf; run036_69531_Q4_p04.pdf; run036_69531_Q4_p05.pdf,,N,Y
+69531,Main,Standalone,6,Q5,Brownfield Housing,Applicable,Supported,Found p1,1,10,303,1,10,"Published date, newest first",2026-11-29 06:00 UTC,run037_69531_Q5_p01.pdf,,Y,Y
+22661,Main,Standalone,7,Q1,Millport Town Hall,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:01 UTC,run038_22661_Q1_p01.pdf,,Y,Y
+22661,Main,Standalone,7,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+22661,Main,Standalone,7,Q3,Millport Town Hall,NA,Supported,,,,,,,,,,,NA,NA
+22661,Main,Standalone,7,Q4,North Ayrshire Council,Applicable,Supported,Found p1,1,2,2,1,10,"Published date, newest first",2026-11-29 06:01 UTC,run039_22661_Q4_p01.pdf,,Y,Y
+22661,Main,Standalone,7,Q5,event spaces,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:01 UTC,run040_22661_Q5_p01.pdf,,Y,Y
+10682,Main,Standalone,8,Q1,WESTERNGECO LIMITED,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:01 UTC,run041_10682_Q1_p01.pdf,,Y,Y
+10682,Main,Standalone,8,Q2,WESTERNGECO LIMITED,NA,Supported,,,,,,,,,,,NA,NA
+10682,Main,Standalone,8,Q3,WESTERNGECO,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:01 UTC,run042_10682_Q3_p01.pdf,,Y,Y
+10682,Main,Standalone,8,Q4,Aberdeenshire Council,Applicable,Supported,Found p2-5,4,33,39,4,10,"Published date, newest first",2026-11-29 06:01 UTC,run043_10682_Q4_p01.pdf; run043_10682_Q4_p02.pdf; run043_10682_Q4_p03.pdf; run043_10682_Q4_p04.pdf,,N,Y
+10682,Main,Standalone,8,Q5,acoustic sensing,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:01 UTC,run044_10682_Q5_p01.pdf,,Y,Y
+68966,Main,Standalone,9,Q1,H.G. Sites (DSA4) Limited,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:02 UTC,run045_68966_Q1_p01.pdf,,Y,Y
+68966,Main,Standalone,9,Q2,H.G. SITES (DSA4) LIMITED,NA,Supported,,,,,,,,,,,NA,NA
+68966,Main,Standalone,9,Q3,H.G. Sites (DSA4),Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:02 UTC,run046_68966_Q3_p01.pdf,,Y,Y
+68966,Main,Standalone,9,Q4,Sheffield City Council,Applicable,Supported,Found p1,1,3,13,1,10,"Published date, newest first",2026-11-29 06:02 UTC,run047_68966_Q4_p01.pdf,,Y,Y
+68966,Main,Standalone,9,Q5,industrial development,Applicable,Supported,Found p2-5,2,17,140,2,10,"Published date, newest first",2026-11-29 06:02 UTC,run048_68966_Q5_p01.pdf; run048_68966_Q5_p02.pdf,,N,Y
+12682,Main,Standalone,10,Q1,Gairloch and Loch Ewe Action Forum,Applicable,Supported,Found p1,1,2,2,1,10,"Published date, newest first",2026-11-29 06:03 UTC,run049_12682_Q1_p01.pdf,,Y,Y
+12682,Main,Standalone,10,Q2,GAIRLOCH & LOCH EWE ACTION FORUM,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:03 UTC,run050_12682_Q2_p01.pdf,F1: recorded recipient name differs from Companies House name,N,N
+12682,Main,Standalone,10,Q3,Gairloch and Loch Ewe Action Forum,NA,Supported,,,,,,,,,,,NA,NA
+12682,Main,Standalone,10,Q4,The National Lottery Community Fund,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:03 UTC,run051_12682_Q4_p01.pdf,F1; D5; canonical label 'The National Lottery Community Fund' absent from Public Authority dropdown,N,N
+12682,Main,Standalone,10,Q5,Shieling café,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:03 UTC,run052_12682_Q5_p01.pdf,,Y,Y
+50466,Main,Standalone,11,Q1,Lovell Partnerships Limited,Applicable,Supported,Found p1,1,2,2,1,10,"Published date, newest first",2026-11-29 06:03 UTC,run053_50466_Q1_p01.pdf,,Y,Y
+50466,Main,Standalone,11,Q2,LOVELL PARTNERSHIPS LIMITED,NA,Supported,,,,,,,,,,,NA,NA
+50466,Main,Standalone,11,Q3,Lovell Partnerships,Applicable,Supported,Found p2-5,3,29,29,3,10,"Published date, newest first",2026-11-29 06:03 UTC,run054_50466_Q3_p01.pdf; run054_50466_Q3_p02.pdf; run054_50466_Q3_p03.pdf,,N,Y
+50466,Main,Standalone,11,Q4,West Midlands Combined Authority,Applicable,Supported,Not found in cap,,,90,5,10,"Published date, newest first",2026-11-29 06:03 UTC,run055_50466_Q4_p01.pdf; run055_50466_Q4_p02.pdf; run055_50466_Q4_p03.pdf; run055_50466_Q4_p04.pdf; run055_50466_Q4_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (54 results, p5, rank 45)",N,N
+50466,Main,Standalone,11,Q5,residential development,Applicable,Supported,Found p2-5,3,30,39,3,10,"Published date, newest first",2026-11-29 06:04 UTC,run056_50466_Q5_p01.pdf; run056_50466_Q5_p02.pdf; run056_50466_Q5_p03.pdf,,N,Y
+13529,Main,Standalone,12,Q1,Pobl Group,Applicable,Supported,Not found in cap,,,73,5,10,"Published date, newest first",2026-11-29 06:05 UTC,run057_13529_Q1_p01.pdf; run057_13529_Q1_p02.pdf; run057_13529_Q1_p03.pdf; run057_13529_Q1_p04.pdf; run057_13529_Q1_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (3 results, p1, rank 3)",N,N
+13529,Main,Standalone,12,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+13529,Main,Standalone,12,Q3,Pobl Group,NA,Supported,,,,,,,,,,,NA,NA
+13529,Main,Standalone,12,Q4,Swansea Council,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run058_13529_Q4_p01.pdf,F1; D5; canonical label 'Swansea Council' absent from Public Authority dropdown,N,N
+13529,Main,Standalone,12,Q5,Green Infrastructure,Applicable,Supported,Found p2-5,2,16,16,2,10,"Published date, newest first",2026-11-29 06:05 UTC,run059_13529_Q5_p01.pdf; run059_13529_Q5_p02.pdf,,N,Y
+69613,Main,Standalone,13,Q1,Wakefield District Citizens Advice Bureaux,Applicable,Supported,Found p1,1,1,4,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run060_69613_Q1_p01.pdf,,Y,Y
+69613,Main,Standalone,13,Q2,WAKEFIELD DISTRICT CITIZENS ADVICE BUREAUX,NA,Supported,,,,,,,,,,,NA,NA
+69613,Main,Standalone,13,Q3,Wakefield District Citizens Advice Bureaux,NA,Supported,,,,,,,,,,,NA,NA
+69613,Main,Standalone,13,Q4,Wakefield Council,Applicable,Supported,Found p1,1,4,56,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run061_69613_Q4_p01.pdf,,Y,Y
+69613,Main,Standalone,13,Q5,Outreach Provision,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run062_69613_Q5_p01.pdf,,Y,Y
+42722,Main,Standalone,14,Q1,Harrogate (White Rose) Theatre Limited,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run063_42722_Q1_p01.pdf,,Y,Y
+42722,Main,Standalone,14,Q2,HARROGATE(WHITE ROSE)THEATRE TRUST LIMITED,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run064_42722_Q2_p01.pdf,F1: recorded recipient name differs from Companies House name,N,N
+42722,Main,Standalone,14,Q3,Harrogate (White Rose) Theatre,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run065_42722_Q3_p01.pdf,,Y,Y
+42722,Main,Standalone,14,Q4,North Yorkshire Council,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:05 UTC,run066_42722_Q4_p01.pdf,F1; D5; canonical label 'North Yorkshire Council' absent from Public Authority dropdown,N,N
+42722,Main,Standalone,14,Q5,Cultural Strategy,Applicable,Supported,Found p1,1,2,4,1,10,"Published date, newest first",2026-11-29 06:06 UTC,run067_42722_Q5_p01.pdf,,Y,Y
+41038,Main,Standalone,15,Q1,Tullie House Museum and Art Gallery Trust,Applicable,Supported,Found p1,1,1,4,1,10,"Published date, newest first",2026-11-29 06:06 UTC,run068_41038_Q1_p01.pdf,,Y,Y
+41038,Main,Standalone,15,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+41038,Main,Standalone,15,Q3,Tullie House Museum and Art Gallery Trust,NA,Supported,,,,,,,,,,,NA,NA
+41038,Main,Standalone,15,Q4,Historic England,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:06 UTC,run069_41038_Q4_p01.pdf,F1; D5; canonical label 'Historic England' absent from Public Authority dropdown,N,N
+41038,Main,Standalone,15,Q5,vacant properties,Applicable,Supported,Found p1,1,3,7,1,10,"Published date, newest first",2026-11-29 06:06 UTC,run070_41038_Q5_p01.pdf,,Y,Y
+12319,Main,Standalone,16,Q1,Travaux Sauvages Limited,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:07 UTC,run071_12319_Q1_p01.pdf,,Y,Y
+12319,Main,Standalone,16,Q2,TRAVAUX SAUVAGES LIMITED,NA,Supported,,,,,,,,,,,NA,NA
+12319,Main,Standalone,16,Q3,Travaux Sauvages,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:07 UTC,run072_12319_Q3_p01.pdf,,Y,Y
+12319,Main,Standalone,16,Q4,Cornwall Council,Applicable,Supported,Not found in cap,,,153,5,10,"Published date, newest first",2026-11-29 06:07 UTC,run073_12319_Q4_p01.pdf; run073_12319_Q4_p02.pdf; run073_12319_Q4_p03.pdf; run073_12319_Q4_p04.pdf; run073_12319_Q4_p05.pdf,"F8: secondary Standalone award check: 118 results, 5pp, Not found in cap",N,N
+12319,Main,Standalone,16,Q5,Cultural Events,Applicable,Supported,Not found in cap,,,253,5,10,"Published date, newest first",2026-11-29 06:07 UTC,run074_12319_Q5_p01.pdf; run074_12319_Q5_p02.pdf; run074_12319_Q5_p03.pdf; run074_12319_Q5_p04.pdf; run074_12319_Q5_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (6 results, p1, rank 3)",N,N
+52123,Main,Standalone,17,Q1,Midland Heart Limited,Applicable,Supported,Not found in cap,,,102,5,10,"Published date, newest first",2026-11-29 06:08 UTC,run075_52123_Q1_p01.pdf; run075_52123_Q1_p02.pdf; run075_52123_Q1_p03.pdf; run075_52123_Q1_p04.pdf; run075_52123_Q1_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (3 results, p1, rank 3)",N,N
+52123,Main,Standalone,17,Q2,MIDLAND HEART LIMITED,NA,Supported,,,,,,,,,,,NA,NA
+52123,Main,Standalone,17,Q3,Midland Heart,Applicable,Supported,Not found in cap,,,103,5,10,"Published date, newest first",2026-11-29 06:08 UTC,run076_52123_Q3_p01.pdf; run076_52123_Q3_p02.pdf; run076_52123_Q3_p03.pdf; run076_52123_Q3_p04.pdf; run076_52123_Q3_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (3 results, p1, rank 3)",N,N
+52123,Main,Standalone,17,Q4,West Midlands Combined Authority,Applicable,Supported,Not found in cap,,,90,5,10,"Published date, newest first",2026-11-29 06:08 UTC,run077_52123_Q4_p01.pdf; run077_52123_Q4_p02.pdf; run077_52123_Q4_p03.pdf; run077_52123_Q4_p04.pdf; run077_52123_Q4_p05.pdf,"F8: Award type unchecked mixed scheme awards; secondary Standalone award check found target (54 results, p4, rank 37)",N,N
+52123,Main,Standalone,17,Q5,Retrofit Pilot,Applicable,Supported,Not found in cap,,,2,1,10,"Published date, newest first",2026-11-29 06:09 UTC,run078_52123_Q5_p01.pdf,"F8: Q5 literal appears only in Standalone award title, not in Subsidy award description; #keyword-input appears not to index title field; live record confirmed on /award/?award=52123",N,N
+16989,Main,Standalone,18,Q1,Cardiff University,Applicable,Supported,Found p2-5,2,11,13,2,10,"Published date, newest first",2026-11-29 06:10 UTC,run079_16989_Q1_p01.pdf; run079_16989_Q1_p02.pdf,,N,Y
+16989,Main,Standalone,18,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+16989,Main,Standalone,18,Q3,Cardiff University,NA,Supported,,,,,,,,,,,NA,NA
+16989,Main,Standalone,18,Q4,Cardiff Capital Region,Applicable,Supported,Found p1,1,3,3,1,10,"Published date, newest first",2026-11-29 06:10 UTC,run080_16989_Q4_p01.pdf,,Y,Y
+16989,Main,Standalone,18,Q5,Cyber Innovation,Applicable,Supported,Found p1,1,2,3,1,10,"Published date, newest first",2026-11-29 06:10 UTC,run081_16989_Q5_p01.pdf,,Y,Y
+40920,Main,Standalone,19,Q1,Worksop Priory Gatehouse Community Trust,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:10 UTC,run082_40920_Q1_p01.pdf,,Y,Y
+40920,Main,Standalone,19,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+40920,Main,Standalone,19,Q3,Worksop Priory Gatehouse Community Trust,NA,Supported,,,,,,,,,,,NA,NA
+40920,Main,Standalone,19,Q4,Historic England,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:10 UTC,run083_40920_Q4_p01.pdf,F1; D5; canonical label 'Historic England' absent from Public Authority dropdown,N,N
+40920,Main,Standalone,19,Q5,Repair and redecoration,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:10 UTC,run084_40920_Q5_p01.pdf,,Y,Y
+25832,Main,Standalone,20,Q1,Wigtown Festival Company,Applicable,Supported,Found p1,1,2,2,1,10,"Published date, newest first",2026-11-29 06:10 UTC,run085_25832_Q1_p01.pdf,,Y,Y
+25832,Main,Standalone,20,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+25832,Main,Standalone,20,Q3,Wigtown Festival Company,NA,Supported,,,,,,,,,,,NA,NA
+25832,Main,Standalone,20,Q4,VisitScotland,Applicable,Supported,Not found in cap,,,162,5,10,"Published date, newest first",2026-11-29 06:10 UTC,run086_25832_Q4_p01.pdf; run086_25832_Q4_p02.pdf; run086_25832_Q4_p03.pdf; run086_25832_Q4_p04.pdf; run086_25832_Q4_p05.pdf,"F8: secondary Standalone award check: 139 results, 5pp, Not found in cap",N,N
+25832,Main,Standalone,20,Q5,,NA,Supported,,,,,,,,,,,NA,NA
+14391,Pilot,Standalone,21,Q1,City and County of Swansea,Applicable,Supported,Not found in cap,,,154,5,10,"Published date, newest first",2026-11-29 05:21 UTC,run01_14391_Q1_p01.pdf; run01_14391_Q1_p02.pdf; run01_14391_Q1_p03.pdf; run01_14391_Q1_p04.pdf; run01_14391_Q1_p05.pdf,"F1; F8: Award type unchecked mixed scheme awards (secondary Standalone award check: 122 results, 5pp, Not found in cap); same-date pagination duplicates (55589, 50495, 50498, 50493)",N,N
+14391,Pilot,Standalone,21,Q2,,NA,Supported,,,,,,,,,,,NA,NA
+14391,Pilot,Standalone,21,Q3,City and County of Swansea,NA,Supported,,,,,,,,,,,NA,NA
+14391,Pilot,Standalone,21,Q4,National Heritage Memorial Fund,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 05:22 UTC,run02_14391_Q4_p01.pdf,F1; D5; canonical label 'National Heritage Memorial Fund' absent from Public Authority dropdown,N,N
+14391,Pilot,Standalone,21,Q5,heritage buildings,Applicable,Supported,Found p1,1,4,8,1,10,"Published date, newest first",2026-11-29 05:22 UTC,run03_14391_Q5_p01.pdf,Target card scrolled capture verified 05:24 UTC,Y,Y
+25887,Pilot,Standalone,22,Q1,ST. Magnus Festival,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:22 UTC,run04_25887_Q1_p01.pdf,,Y,Y
+25887,Pilot,Standalone,22,Q2,ST. MAGNUS FESTIVAL,NA,Supported,,,,,,,,,,,NA,NA
+25887,Pilot,Standalone,22,Q3,ST. Magnus Festival,NA,Supported,,,,,,,,,,,NA,NA
+25887,Pilot,Standalone,22,Q4,VisitScotland,Applicable,Supported,Not found in cap,,,162,5,10,"Published date, newest first",2026-11-29 05:22 UTC,run05_25887_Q4_p01.pdf; run05_25887_Q4_p02.pdf; run05_25887_Q4_p03.pdf; run05_25887_Q4_p04.pdf; run05_25887_Q4_p05.pdf,"F8: older award past top 50 newest-first; secondary Standalone award check: 139 results, 5pp, Not found in cap; same-date pagination duplicates (38042, 25786, 25787, 25783, 25799, 25804, 25808, 25780)",N,N
+25887,Pilot,Standalone,22,Q5,,NA,Supported,,,,,,,,,,,NA,NA
+17855,Pilot,Standalone,23,Q1,Impact Network NI,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:22 UTC,run06_17855_Q1_p01.pdf,,Y,Y
+17855,Pilot,Standalone,23,Q2,IMPACT NETWORK IN COMMUNITIES NI,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 05:22 UTC,run07_17855_Q2_p01.pdf,F1: Companies House 'IMPACT NETWORK IN COMMUNITIES NI' vs recorded 'Impact Network NI',N,N
+17855,Pilot,Standalone,23,Q3,Impact Network NI,NA,Supported,,,,,,,,,,,NA,NA
+17855,Pilot,Standalone,23,Q4,"Department for Levelling Up, Housing and Communities",Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 05:22 UTC,run08_17855_Q4_p01.pdf,"F1; D5; canonical label 'Department for Levelling Up, Housing and Communities' absent from Public Authority dropdown",N,N
+17855,Pilot,Standalone,23,Q5,,NA,Supported,,,,,,,,,,,NA,NA
+SC11030,Main,Schemes,1,S1,Biomanufacturing Fund,Applicable,Supported,Found p1,1,2,2,1,10,"Published date, newest first",2026-11-29 06:11 UTC,run087_SC11030_S1_p01.pdf,,Y,Y
+SC11030,Main,Schemes,1,S2,Biomanufacturing Fund,NA,Supported,,,,,,,,,,,NA,NA
+SC11030,Main,Schemes,1,S3,biomanufacturing,Applicable,Supported,Found p1,1,4,4,1,10,"Published date, newest first",2026-11-29 06:11 UTC,run088_SC11030_S3_p01.pdf,,Y,Y
+SC11030,Main,Schemes,1,S4,"Department for Science, Innovation and Technology",Applicable,Supported,Found p1,1,5,5,1,10,"Published date, newest first",2026-11-29 06:11 UTC,run089_SC11030_S4_p01.pdf,,Y,Y
+SC10910,Main,Schemes,2,S1,Energy Bills Discount Scheme (EBDS) support for Energy and Trade Intensive Industries (ETIIs),Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:11 UTC,run090_SC10910_S1_p01.pdf,,Y,Y
+SC10910,Main,Schemes,2,S2,Energy Bills Discount support for Energy and Trade Intensive Industries,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:11 UTC,run091_SC10910_S2_p01.pdf,F2; F8: S2 transformation broke exact phrase match,N,N
+SC10910,Main,Schemes,2,S3,energy bills,Applicable,Supported,Found p1,1,4,6,1,10,"Published date, newest first",2026-11-29 06:11 UTC,run092_SC10910_S3_p01.pdf,,Y,Y
+SC10910,Main,Schemes,2,S4,Department for Energy Security and Net Zero,Applicable,Supported,Found p2-5,4,34,39,4,10,"Published date, newest first",2026-11-29 06:11 UTC,run093_SC10910_S4_p01.pdf; run093_SC10910_S4_p02.pdf; run093_SC10910_S4_p03.pdf; run093_SC10910_S4_p04.pdf,,N,Y
+SC11221,Main,Schemes,3,S1,Forest For the Nation,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:12 UTC,run094_SC11221_S1_p01.pdf,,Y,Y
+SC11221,Main,Schemes,3,S2,Forest For the Nation,NA,Supported,,,,,,,,,,,NA,NA
+SC11221,Main,Schemes,3,S3,Forest,Applicable,Supported,Found p2-5,3,21,33,3,10,"Published date, newest first",2026-11-29 06:12 UTC,run095_SC11221_S3_p01.pdf; run095_SC11221_S3_p02.pdf; run095_SC11221_S3_p03.pdf,,N,Y
+SC11221,Main,Schemes,3,S4,"Department for Environment, Food & Rural Affairs",Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:12 UTC,run096_SC11221_S4_p01.pdf,"F1; D5; canonical label 'Department for Environment, Food & Rural Affairs' absent from Public Authority dropdown",N,N
+SC10936,Main,Schemes,4,S1,"Grange Farm, Market Rasen Supported Living Accommodation",Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:12 UTC,run097_SC10936_S1_p01.pdf,,Y,Y
+SC10936,Main,Schemes,4,S2,"Grange Farm, Market Rasen Supported Living Accommodation",NA,Supported,,,,,,,,,,,NA,NA
+SC10936,Main,Schemes,4,S3,supported living,Applicable,Supported,Found p1,1,2,2,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run098_SC10936_S3_p01.pdf,,Y,Y
+SC10936,Main,Schemes,4,S4,Lincolnshire County Council,Applicable,Supported,Found p1,1,4,4,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run099_SC10936_S4_p01.pdf,,Y,Y
+SC11375,Main,Schemes,5,S1,York & North Yorkshire Combined Authority Carbon Negative Challenge Fund Subsidy Scheme,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run100_SC11375_S1_p01.pdf,,Y,Y
+SC11375,Main,Schemes,5,S2,York & North Yorkshire Combined Authority Carbon Negative Challenge Fund,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run101_SC11375_S2_p01.pdf,,Y,Y
+SC11375,Main,Schemes,5,S3,carbon negative,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run102_SC11375_S3_p01.pdf,,Y,Y
+SC11375,Main,Schemes,5,S4,York and North Yorkshire Combined Authority,Applicable,Supported,Found p1,1,3,9,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run103_SC11375_S4_p01.pdf,,Y,Y
+SC11239,Main,Schemes,6,S1,Toyota Lean Clusters Wales,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run104_SC11239_S1_p01.pdf,,Y,Y
+SC11239,Main,Schemes,6,S2,Toyota Lean Clusters Wales,NA,Supported,,,,,,,,,,,NA,NA
+SC11239,Main,Schemes,6,S3,lean clusters,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:13 UTC,run105_SC11239_S3_p01.pdf,,Y,Y
+SC11239,Main,Schemes,6,S4,Welsh Government,Applicable,Supported,Found p2-5,5,44,115,5,10,"Published date, newest first",2026-11-29 06:13 UTC,run106_SC11239_S4_p01.pdf; run106_SC11239_S4_p02.pdf; run106_SC11239_S4_p03.pdf; run106_SC11239_S4_p04.pdf; run106_SC11239_S4_p05.pdf,,N,Y
+SC11205,Main,Schemes,7,S1,City Living grant scheme,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:14 UTC,run107_SC11205_S1_p01.pdf,,Y,Y
+SC11205,Main,Schemes,7,S2,City Living grant,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:14 UTC,run108_SC11205_S2_p01.pdf,,Y,Y
+SC11205,Main,Schemes,7,S3,city living,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:14 UTC,run109_SC11205_S3_p01.pdf,,Y,Y
+SC11205,Main,Schemes,7,S4,Derby City Council,Applicable,Supported,Found p1,1,1,3,1,10,"Published date, newest first",2026-11-29 06:14 UTC,run110_SC11205_S4_p01.pdf,,Y,Y
+SC10998,Main,Schemes,8,S1,iAero iFACTORe,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:14 UTC,run111_SC10998_S1_p01.pdf,,Y,Y
+SC10998,Main,Schemes,8,S2,iAero iFACTORe,NA,Supported,,,,,,,,,,,NA,NA
+SC10998,Main,Schemes,8,S3,iFACTORe,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:14 UTC,run112_SC10998_S3_p01.pdf,,Y,Y
+SC10998,Main,Schemes,8,S4,Somerset Council,Applicable,Supported,Found p1,1,9,28,1,10,"Published date, newest first",2026-11-29 06:14 UTC,run113_SC10998_S4_p01.pdf,,Y,Y
+SC11263,Main,Schemes,9,S1,RSL Loans - For newbuilds or purchase Existing Dwellings 2024-25,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:15 UTC,run114_SC11263_S1_p01.pdf,,Y,Y
+SC11263,Main,Schemes,9,S2,RSL Loans - For newbuilds or purchase Existing Dwellings,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:15 UTC,run115_SC11263_S2_p01.pdf,,Y,Y
+SC11263,Main,Schemes,9,S3,newbuilds,Applicable,Supported,Found p1,1,1,2,1,10,"Published date, newest first",2026-11-29 06:15 UTC,run116_SC11263_S3_p01.pdf,,Y,Y
+SC11263,Main,Schemes,9,S4,Welsh Government,Applicable,Supported,Found p2-5,5,41,115,5,10,"Published date, newest first",2026-11-29 06:15 UTC,run117_SC11263_S4_p01.pdf; run117_SC11263_S4_p02.pdf; run117_SC11263_S4_p03.pdf; run117_SC11263_S4_p04.pdf; run117_SC11263_S4_p05.pdf,,N,Y
+SC11529,Main,Schemes,10,S1,Lowland Peat Water Implementation Grant,Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 06:15 UTC,run118_SC11529_S1_p01.pdf,,Y,Y
+SC11529,Main,Schemes,10,S2,Lowland Peat Water Implementation Grant,NA,Supported,,,,,,,,,,,NA,NA
+SC11529,Main,Schemes,10,S3,lowland peat,Applicable,Supported,Found p1,1,2,4,1,10,"Published date, newest first",2026-11-29 06:15 UTC,run119_SC11529_S3_p01.pdf,,Y,Y
+SC11529,Main,Schemes,10,S4,"Department for Environment, Food & Rural Affairs",Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 06:15 UTC,run120_SC11529_S4_p01.pdf,"F1; D5; canonical label 'Department for Environment, Food & Rural Affairs' absent from Public Authority dropdown",N,N
+SC11100,Pilot,Schemes,11,S1,Welsh Marine and Fisheries Scheme: General Funding Round,Applicable,Supported,Found p1,1,4,4,1,10,"Published date, newest first",2026-11-29 05:25 UTC,run09_SC11100_S1_p01.pdf,,Y,Y
+SC11100,Pilot,Schemes,11,S2,Welsh Marine and Fisheries: General Funding Round,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 05:25 UTC,run10_SC11100_S2_p01.pdf,"F2; F8: S2 removed 'Scheme' from 'Welsh Marine and Fisheries Scheme: General Funding Round', breaking exact phrase order",N,N
+SC11100,Pilot,Schemes,11,S3,Marine and Fisheries,Applicable,Supported,Found p1,1,4,4,1,10,"Published date, newest first",2026-11-29 05:25 UTC,run11_SC11100_S3_p01.pdf,,Y,Y
+SC11100,Pilot,Schemes,11,S4,Welsh Government,Applicable,Supported,Not found in cap,,,115,5,10,"Published date, newest first",2026-11-29 05:25 UTC,run12_SC11100_S4_p01.pdf; run12_SC11100_S4_p02.pdf; run12_SC11100_S4_p03.pdf; run12_SC11100_S4_p04.pdf; run12_SC11100_S4_p05.pdf,F8: older scheme past top 50 newest-first (p05 reached SC11201),N,N
+SC10824,Pilot,Schemes,12,S1,"Retail, Hospitality and Leisure Scheme 2023/2024",Applicable,Supported,Found p1,1,1,1,1,10,"Published date, newest first",2026-11-29 05:25 UTC,run13_SC10824_S1_p01.pdf,,Y,Y
+SC10824,Pilot,Schemes,12,S2,"Retail, Hospitality and Leisure",Applicable,Supported,Found p2-5,3,26,28,3,10,"Published date, newest first",2026-11-29 05:25 UTC,run14_SC10824_S2_p01.pdf; run14_SC10824_S2_p02.pdf; run14_SC10824_S2_p03.pdf,,N,Y
+SC10824,Pilot,Schemes,12,S3,Hospitality and Leisure,Applicable,Supported,Found p2-5,3,27,30,3,10,"Published date, newest first",2026-11-29 05:26 UTC,run15_SC10824_S3_p01.pdf; run15_SC10824_S3_p02.pdf; run15_SC10824_S3_p03.pdf,,N,Y
+SC10824,Pilot,Schemes,12,S4,Sefton Council,Applicable,Supported,Not found in cap,,,0,1,10,"Published date, newest first",2026-11-29 05:26 UTC,run16_SC10824_S4_p01.pdf,F1; D5; canonical label 'Sefton Council' absent from Public Authority dropdown,N,N

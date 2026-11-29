@@ -1,0 +1,935 @@
+{
+  "observed_at_utc": "2026-11-29T06:17-06:20 UTC",
+  "route": "https://searchforuksubsidies.beis.gov.uk/schemes and /awards (#filter-pa, 543 authority options)",
+  "schemes_alias_groups": {
+    "DEFRA": {
+      "canonical_label": "Department for Environment, Food & Rural Affairs",
+      "canonical_in_dropdown": false,
+      "options": [
+        {
+          "label": "DEFRA",
+          "live_total": 49,
+          "sample_targets_found": [
+            "SC11221",
+            "SC11529"
+          ],
+          "all_scs": [
+            "SC11640",
+            "SC11631",
+            "SC11598",
+            "SC11567",
+            "SC11568",
+            "SC11529",
+            "SC11532",
+            "SC11531",
+            "SC11525",
+            "SC11509",
+            "SC11455",
+            "SC11445",
+            "SC11412",
+            "SC11383",
+            "SC11361",
+            "SC11301",
+            "SC11221",
+            "SC11158",
+            "SC11147",
+            "SC11144",
+            "SC11135",
+            "SC11132",
+            "SC11126",
+            "SC11120",
+            "SC11098",
+            "SC11082",
+            "SC11079",
+            "SC11066",
+            "SC11032",
+            "SC11029",
+            "SC11023",
+            "SC10971",
+            "SC10967",
+            "SC10968",
+            "SC10944",
+            "SC10912",
+            "SC10847",
+            "SC10844",
+            "SC10843",
+            "SC10841",
+            "SC10833",
+            "SC10378",
+            "SC10355",
+            "SC10262",
+            "SC10224",
+            "SC10082",
+            "SC10110",
+            "SC10091",
+            "SC10079"
+          ],
+          "export_20260925_count": 47,
+          "export_statuses": {
+            "Active": 44,
+            "Inactive": 3
+          }
+        },
+        {
+          "label": "DEFRA-Flood Re",
+          "live_total": 0,
+          "all_scs": [],
+          "export_20260925_count": 0,
+          "export_statuses": {}
+        }
+      ]
+    },
+    "Sefton": {
+      "canonical_label": "Sefton Council",
+      "canonical_in_dropdown": false,
+      "options": [
+        {
+          "label": "Sefton Metropolitan Borough Council",
+          "live_total": 2,
+          "pilot_target_found": [
+            "SC10824"
+          ],
+          "all_scs": [
+            "SC11058",
+            "SC10824"
+          ],
+          "export_20260925_count": 2,
+          "export_statuses": {
+            "Inactive": 1,
+            "Active": 1
+          }
+        }
+      ]
+    },
+    "Welsh Government": {
+      "canonical_label": "Welsh Government",
+      "canonical_in_dropdown": true,
+      "options": [
+        {
+          "label": "Welsh Government",
+          "live_total": 115,
+          "live_csv_rows": 115,
+          "live_csv_statuses": {
+            "Active": 113,
+            "Inactive": 2
+          },
+          "sample_targets_found": [
+            "SC11239",
+            "SC11263",
+            "SC11100"
+          ],
+          "export_20260925_count": 111,
+          "export_statuses": {
+            "Active": 109,
+            "Inactive": 2
+          }
+        },
+        {
+          "label": "Welsh assembly government",
+          "live_total": 4,
+          "all_scs": [
+            "SC10114",
+            "SC10118",
+            "SC10090",
+            "SC10097"
+          ],
+          "note": "All 4 published 2015-2018 (pre-2023) and remain Active",
+          "export_20260925_count": 4,
+          "export_statuses": {
+            "Active": 4
+          }
+        }
+      ]
+    },
+    "DLUHC / MHCLG": {
+      "canonical_label": "Department for Levelling Up, Housing and Communities (until Jul 2024) / Ministry of Housing, Communities and Local Government",
+      "canonical_in_dropdown": false,
+      "options": [
+        {
+          "label": "DLUHC",
+          "live_total": 12,
+          "all_scs": [
+            "SC11088",
+            "SC11086",
+            "SC11085",
+            "SC10995",
+            "SC10976",
+            "SC10940",
+            "SC10851",
+            "SC10773",
+            "SC10736",
+            "SC10620",
+            "SC10580",
+            "SC10581"
+          ],
+          "note": "2023-2024 post-Act schemes",
+          "export_20260925_count": 12,
+          "export_statuses": {
+            "Active": 10,
+            "Inactive": 2
+          }
+        },
+        {
+          "label": "MHCLG",
+          "live_total": 6,
+          "all_scs": [
+            "SC11592",
+            "SC11512",
+            "SC11458",
+            "SC11453",
+            "SC11410",
+            "SC11411"
+          ],
+          "note": "2025-2026 post-Act schemes after department rename",
+          "export_20260925_count": 6,
+          "export_statuses": {
+            "Active": 5,
+            "Inactive": 1
+          }
+        },
+        {
+          "label": "Department for Levelling Up, Housing and Communities - Community Ownership Fund",
+          "live_total": 0,
+          "all_scs": [],
+          "export_20260925_count": 0,
+          "export_statuses": {}
+        },
+        {
+          "label": "DLUHC - UKSPF",
+          "live_total": 0,
+          "all_scs": [],
+          "export_20260925_count": 0,
+          "export_statuses": {}
+        }
+      ]
+    },
+    "DBT / BIST / DSIT / BEIS": {
+      "options": [
+        {
+          "label": "Department for Business and Trade",
+          "live_total": 10,
+          "all_scs": [
+            "SC11523",
+            "SC11497",
+            "SC11488",
+            "SC11449",
+            "SC11450",
+            "SC11432",
+            "SC11407",
+            "SC11406",
+            "SC11223",
+            "SC11062"
+          ],
+          "export_20260925_count": 10,
+          "export_statuses": {
+            "Active": 8,
+            "Inactive": 2
+          }
+        },
+        {
+          "label": "Department for Business, Innovation, Science and Trade",
+          "live_total": 3,
+          "all_scs": [
+            "SC11632",
+            "SC11626",
+            "SC11610"
+          ],
+          "note": "2026 schemes under renamed department (SC11610, SC11626, SC11632)",
+          "export_20260925_count": 1,
+          "export_statuses": {
+            "Active": 1
+          }
+        },
+        {
+          "label": "Department for Business and Trade (through British Business Bank)",
+          "live_total": 11,
+          "all_scs": [
+            "SC11638",
+            "SC11597",
+            "SC11031",
+            "SC10622",
+            "SC10602",
+            "SC10603",
+            "SC10421",
+            "SC10422",
+            "SC10419",
+            "SC10420",
+            "SC10138"
+          ],
+          "export_20260925_count": 10,
+          "export_statuses": {
+            "Active": 8,
+            "Inactive": 2
+          }
+        },
+        {
+          "label": "Department for Science, Innovation and Technology",
+          "live_total": 5,
+          "all_scs": [
+            "SC11500",
+            "SC11476",
+            "SC11343",
+            "SC11219",
+            "SC11030"
+          ],
+          "sample_targets_found": [
+            "SC11030"
+          ],
+          "export_20260925_count": 5,
+          "export_statuses": {
+            "Active": 5
+          }
+        },
+        {
+          "label": "BEIS",
+          "live_total": 79,
+          "live_csv_rows": 79,
+          "live_csv_statuses": {
+            "Active": 63,
+            "Inactive": 16
+          },
+          "note": "79 schemes all published by 31 Oct 2022 (pre-Act)",
+          "export_20260925_count": 79,
+          "export_statuses": {
+            "Active": 63,
+            "Inactive": 16
+          }
+        },
+        {
+          "label": "Business Energy And Industrial Strategy",
+          "live_total": 0,
+          "all_scs": [],
+          "export_20260925_count": 0,
+          "export_statuses": {}
+        }
+      ]
+    }
+  },
+  "normalised_duplicate_pairs_in_filter_pa": [
+    {
+      "pair": [
+        "Ceredigion County Council",
+        "Ceredigion County council"
+      ],
+      "totals": [
+        1,
+        0
+      ],
+      "scs": [
+        [
+          "SC11278"
+        ],
+        []
+      ],
+      "splits_live_schemes": false
+    },
+    {
+      "pair": [
+        "Flintshire County Council",
+        "Flintshire County council"
+      ],
+      "totals": [
+        2,
+        0
+      ],
+      "scs": [
+        [
+          "SC10444",
+          "SC10382"
+        ],
+        []
+      ],
+      "splits_live_schemes": false
+    },
+    {
+      "pair": [
+        "Pembrokeshire County Council",
+        "Pembrokeshire County Council "
+      ],
+      "totals": [
+        2,
+        2
+      ],
+      "scs": [
+        [
+          "SC11475",
+          "SC11364"
+        ],
+        [
+          "SC11475",
+          "SC11364"
+        ]
+      ],
+      "splits_live_schemes": false,
+      "note": "Trailing space option returns identical 2 schemes"
+    },
+    {
+      "pair": [
+        "Dumfries and Galloway Council",
+        "Dumfries and Galloway council"
+      ],
+      "totals": [
+        0,
+        0
+      ],
+      "scs": [
+        [],
+        []
+      ],
+      "splits_live_schemes": false
+    },
+    {
+      "pair": [
+        "Big Issue Invest Ltd",
+        "Big Issue Invest LTD "
+      ],
+      "totals": [
+        0,
+        0
+      ],
+      "scs": [
+        [],
+        []
+      ],
+      "splits_live_schemes": false
+    },
+    {
+      "pair": [
+        "BEIS - Offshore Wind Investment Programme",
+        "BEIS - Offshore Wind Investment Programme "
+      ],
+      "totals": [
+        0,
+        0
+      ],
+      "scs": [
+        [],
+        []
+      ],
+      "splits_live_schemes": false
+    }
+  ],
+  "awards_recorded_variants_for_absent_main_q4_labels": [
+    {
+      "standalone": {
+        "missing_targets": [
+          "13891",
+          "13529"
+        ],
+        "observed_at_utc": "2026-11-29T06:18:48.158Z",
+        "pa": "City and County of Swansea",
+        "pageIds": [
+          {
+            "ids": [
+              "50568",
+              "50505",
+              "50504",
+              "50506",
+              "50508",
+              "50507",
+              "50502",
+              "50503",
+              "50495",
+              "50494"
+            ],
+            "page": 1
+          },
+          {
+            "ids": [
+              "50496",
+              "50491",
+              "50490",
+              "50489",
+              "50493",
+              "50497",
+              "50494",
+              "50492",
+              "50498",
+              "49219"
+            ],
+            "page": 2
+          },
+          {
+            "ids": [
+              "49218",
+              "49221",
+              "49222",
+              "49224",
+              "49223",
+              "49219",
+              "49216",
+              "49217",
+              "42457",
+              "42458"
+            ],
+            "page": 3
+          },
+          {
+            "ids": [
+              "42458",
+              "40906",
+              "40907",
+              "40909",
+              "40910",
+              "40911",
+              "40904",
+              "40905",
+              "40908",
+              "40912"
+            ],
+            "page": 4
+          },
+          {
+            "ids": [
+              "15861",
+              "15191",
+              "14440",
+              "14438",
+              "14437",
+              "14436",
+              "14410",
+              "14439",
+              "13946",
+              "13947"
+            ],
+            "page": 5
+          }
+        ],
+        "pages_inspected": 5,
+        "standalone": true,
+        "targets_found": {},
+        "total_results": 113
+      },
+      "unchecked": {
+        "missing_targets": [
+          "13891",
+          "13529"
+        ],
+        "observed_at_utc": "2026-11-29T06:18:40.939Z",
+        "pa": "City and County of Swansea",
+        "pageIds": [
+          {
+            "ids": [
+              "55916",
+              "50568",
+              "50508",
+              "50506",
+              "50504",
+              "50507",
+              "50502",
+              "50503",
+              "50505",
+              "50495"
+            ],
+            "page": 1
+          },
+          {
+            "ids": [
+              "50491",
+              "50488",
+              "50490",
+              "50489",
+              "50496",
+              "50492",
+              "50493",
+              "50497",
+              "50494",
+              "50498"
+            ],
+            "page": 2
+          },
+          {
+            "ids": [
+              "49220",
+              "49218",
+              "49221",
+              "49222",
+              "49224",
+              "49223",
+              "49216",
+              "49217",
+              "49219",
+              "42457"
+            ],
+            "page": 3
+          },
+          {
+            "ids": [
+              "42459",
+              "42458",
+              "40906",
+              "40907",
+              "40909",
+              "40910",
+              "40904",
+              "40905",
+              "40911",
+              "40908"
+            ],
+            "page": 4
+          },
+          {
+            "ids": [
+              "40909",
+              "15861",
+              "15191",
+              "14440",
+              "14438",
+              "14437",
+              "14436",
+              "14410",
+              "14439",
+              "13946"
+            ],
+            "page": 5
+          }
+        ],
+        "pages_inspected": 5,
+        "standalone": false,
+        "targets_found": {},
+        "total_results": 114
+      }
+    },
+    {
+      "standalone": {
+        "missing_targets": [],
+        "observed_at_utc": "2026-11-29T06:19:08.863Z",
+        "pa": "The National Lottery Community Fund (TNLCF)",
+        "pageIds": [
+          {
+            "ids": [
+              "70849",
+              "70848",
+              "68168",
+              "68167",
+              "68166",
+              "67681",
+              "67570",
+              "55802",
+              "53670",
+              "52720"
+            ],
+            "page": 1
+          },
+          {
+            "ids": [
+              "52624",
+              "52556",
+              "52194",
+              "52003",
+              "43594",
+              "42440",
+              "39649",
+              "39441",
+              "37977",
+              "30989"
+            ],
+            "page": 2
+          },
+          {
+            "ids": [
+              "30957",
+              "19091",
+              "16424",
+              "16423",
+              "16422",
+              "16393",
+              "14405",
+              "13767",
+              "13768",
+              "12943"
+            ],
+            "page": 3
+          },
+          {
+            "ids": [
+              "12944",
+              "12682",
+              "12189",
+              "10701",
+              "10698",
+              "10683",
+              "10631",
+              "10634"
+            ],
+            "page": 4
+          }
+        ],
+        "pages_inspected": 4,
+        "standalone": true,
+        "targets_found": {
+          "12682": {
+            "global_rank": 32,
+            "page": 4,
+            "rankOnPage": 2
+          }
+        },
+        "total_results": 38
+      },
+      "unchecked": {
+        "missing_targets": [],
+        "observed_at_utc": "2026-11-29T06:19:02.326Z",
+        "pa": "The National Lottery Community Fund (TNLCF)",
+        "pageIds": [
+          {
+            "ids": [
+              "70849",
+              "70848",
+              "68950",
+              "68951",
+              "68168",
+              "68167",
+              "68166",
+              "67681",
+              "67570",
+              "55802"
+            ],
+            "page": 1
+          },
+          {
+            "ids": [
+              "53670",
+              "52720",
+              "52624",
+              "52556",
+              "52194",
+              "52003",
+              "43594",
+              "42440",
+              "39649",
+              "39441"
+            ],
+            "page": 2
+          },
+          {
+            "ids": [
+              "37977",
+              "30989",
+              "30957",
+              "19091",
+              "16422",
+              "16423",
+              "16424",
+              "16393",
+              "15270",
+              "14405"
+            ],
+            "page": 3
+          },
+          {
+            "ids": [
+              "13768",
+              "13767",
+              "12944",
+              "12943",
+              "12682",
+              "12189",
+              "10698",
+              "10701",
+              "10683",
+              "10634"
+            ],
+            "page": 4
+          }
+        ],
+        "pages_inspected": 4,
+        "standalone": false,
+        "targets_found": {
+          "12682": {
+            "global_rank": 35,
+            "page": 4,
+            "rankOnPage": 5
+          }
+        },
+        "total_results": 69
+      }
+    },
+    {
+      "standalone": {
+        "missing_targets": [],
+        "observed_at_utc": "2026-11-29T06:19:24.052Z",
+        "pa": "The North Yorkshire Council",
+        "pageIds": [
+          {
+            "ids": [
+              "69968",
+              "69806",
+              "69609",
+              "69610",
+              "69607",
+              "42887",
+              "42722",
+              "42442",
+              "40933",
+              "37364"
+            ],
+            "page": 1
+          }
+        ],
+        "pages_inspected": 1,
+        "standalone": true,
+        "targets_found": {
+          "42722": {
+            "global_rank": 7,
+            "page": 1,
+            "rankOnPage": 7
+          }
+        },
+        "total_results": 18
+      },
+      "unchecked": {
+        "missing_targets": [],
+        "observed_at_utc": "2026-11-29T06:19:21.603Z",
+        "pa": "The North Yorkshire Council",
+        "pageIds": [
+          {
+            "ids": [
+              "69968",
+              "69806",
+              "69609",
+              "69607",
+              "69610",
+              "42887",
+              "42722",
+              "42442",
+              "40933",
+              "37364"
+            ],
+            "page": 1
+          }
+        ],
+        "pages_inspected": 1,
+        "standalone": false,
+        "targets_found": {
+          "42722": {
+            "global_rank": 7,
+            "page": 1,
+            "rankOnPage": 7
+          }
+        },
+        "total_results": 25
+      }
+    },
+    {
+      "standalone": {
+        "missing_targets": [],
+        "observed_at_utc": "2026-11-29T06:19:38.178Z",
+        "pa": "Historic Buildings and Monuments Commission for England",
+        "pageIds": [
+          {
+            "ids": [
+              "70428",
+              "70427",
+              "54082",
+              "52263",
+              "41036",
+              "41038",
+              "41039",
+              "41021",
+              "41022",
+              "41019"
+            ],
+            "page": 1
+          },
+          {
+            "ids": [
+              "41036",
+              "41038",
+              "41039",
+              "41040",
+              "41041",
+              "41050",
+              "40919",
+              "40925",
+              "40928",
+              "40918"
+            ],
+            "page": 2
+          },
+          {
+            "ids": [
+              "40917",
+              "40926",
+              "40927",
+              "40920",
+              "40921",
+              "40922",
+              "40923",
+              "40924",
+              "40778",
+              "40780"
+            ],
+            "page": 3
+          }
+        ],
+        "pages_inspected": 3,
+        "standalone": true,
+        "targets_found": {
+          "40920": {
+            "global_rank": 24,
+            "page": 3,
+            "rankOnPage": 4
+          },
+          "41038": {
+            "global_rank": 6,
+            "page": 1,
+            "rankOnPage": 6
+          }
+        },
+        "total_results": 32
+      },
+      "unchecked": {
+        "missing_targets": [],
+        "observed_at_utc": "2026-11-29T06:19:35.038Z",
+        "pa": "Historic Buildings and Monuments Commission for England",
+        "pageIds": [
+          {
+            "ids": [
+              "70427",
+              "70428",
+              "54082",
+              "52263",
+              "49232",
+              "49231",
+              "41158",
+              "41038",
+              "41036",
+              "41039"
+            ],
+            "page": 1
+          },
+          {
+            "ids": [
+              "41041",
+              "41021",
+              "41022",
+              "41019",
+              "41036",
+              "41038",
+              "41039",
+              "41040",
+              "41050",
+              "40920"
+            ],
+            "page": 2
+          }
+        ],
+        "pages_inspected": 2,
+        "standalone": false,
+        "targets_found": {
+          "40920": {
+            "global_rank": 20,
+            "page": 2,
+            "rankOnPage": 10
+          },
+          "41038": {
+            "global_rank": 8,
+            "page": 1,
+            "rankOnPage": 8
+          }
+        },
+        "total_results": 50
+      }
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "workbook": "coding/subsidy_retrievability_coding_sheet.xlsx",
+  "mode": "final",
+  "register_sha256": "8db2af7174140beb11aff5c847e7392a9fe477a40c97f2c7ba7030aa3ebbc1c1",
+  "queries": {
+    "Standalone": {
+      "Q1": {
+        "page1": {
+          "sampled": 20,
+          "applicable": 20,
+          "supported": 20,
+          "observed": 20,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 17,
+          "conditional_rate": 0.85,
+          "wilson": [
+            0.6395811352592431,
+            0.9476312541037835
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 20,
+          "applicable": 20,
+          "supported": 20,
+          "observed": 20,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 18,
+          "conditional_rate": 0.9,
+          "wilson": [
+            0.6989663547715128,
+            0.9721335187862319
+          ],
+          "support_coverage": 1.0
+        }
+      },
+      "Q2": {
+        "page1": {
+          "sampled": 20,
+          "applicable": 3,
+          "supported": 3,
+          "observed": 3,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 0,
+          "conditional_rate": 0.0,
+          "wilson": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 20,
+          "applicable": 3,
+          "supported": 3,
+          "observed": 3,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 0,
+          "conditional_rate": 0.0,
+          "wilson": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "support_coverage": 1.0
+        }
+      },
+      "Q3": {
+        "page1": {
+          "sampled": 20,
+          "applicable": 9,
+          "supported": 9,
+          "observed": 9,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 7,
+          "conditional_rate": 0.7777777777777778,
+          "wilson": [
+            0.45258896910698887,
+            0.9367748928821533
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 20,
+          "applicable": 9,
+          "supported": 9,
+          "observed": 9,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 8,
+          "conditional_rate": 0.8888888888888888,
+          "wilson": [
+            0.5650002944233439,
+            0.9801091123614551
+          ],
+          "support_coverage": 1.0
+        }
+      },
+      "Q4": {
+        "page1": {
+          "sampled": 20,
+          "applicable": 20,
+          "supported": 20,
+          "observed": 20,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 5,
+          "conditional_rate": 0.25,
+          "wilson": [
+            0.11186170140766569,
+            0.468700877618744
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 20,
+          "applicable": 20,
+          "supported": 20,
+          "observed": 20,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 8,
+          "conditional_rate": 0.4,
+          "wilson": [
+            0.21880653237281705,
+            0.6134184992377469
+          ],
+          "support_coverage": 1.0
+        }
+      },
+      "Q5": {
+        "page1": {
+          "sampled": 20,
+          "applicable": 18,
+          "supported": 18,
+          "observed": 18,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 11,
+          "conditional_rate": 0.6111111111111112,
+          "wilson": [
+            0.3861904160223791,
+            0.7969475342783638
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 20,
+          "applicable": 18,
+          "supported": 18,
+          "observed": 18,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 15,
+          "conditional_rate": 0.8333333333333334,
+          "wilson": [
+            0.6077796189608428,
+            0.9416342319413856
+          ],
+          "support_coverage": 1.0
+        }
+      }
+    },
+    "Schemes": {
+      "S1": {
+        "page1": {
+          "sampled": 10,
+          "applicable": 10,
+          "supported": 10,
+          "observed": 10,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 10,
+          "conditional_rate": 1.0,
+          "wilson": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 10,
+          "applicable": 10,
+          "supported": 10,
+          "observed": 10,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 10,
+          "conditional_rate": 1.0,
+          "wilson": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "support_coverage": 1.0
+        }
+      },
+      "S2": {
+        "page1": {
+          "sampled": 10,
+          "applicable": 4,
+          "supported": 4,
+          "observed": 4,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 3,
+          "conditional_rate": 0.75,
+          "wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 10,
+          "applicable": 4,
+          "supported": 4,
+          "observed": 4,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 3,
+          "conditional_rate": 0.75,
+          "wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ],
+          "support_coverage": 1.0
+        }
+      },
+      "S3": {
+        "page1": {
+          "sampled": 10,
+          "applicable": 10,
+          "supported": 10,
+          "observed": 10,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 9,
+          "conditional_rate": 0.9,
+          "wilson": [
+            0.5958499732047615,
+            0.9821237869049271
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 10,
+          "applicable": 10,
+          "supported": 10,
+          "observed": 10,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 10,
+          "conditional_rate": 1.0,
+          "wilson": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "support_coverage": 1.0
+        }
+      },
+      "S4": {
+        "page1": {
+          "sampled": 10,
+          "applicable": 10,
+          "supported": 10,
+          "observed": 10,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 5,
+          "conditional_rate": 0.5,
+          "wilson": [
+            0.236593090512564,
+            0.7634069094874361
+          ],
+          "support_coverage": 1.0
+        },
+        "within5": {
+          "sampled": 10,
+          "applicable": 10,
+          "supported": 10,
+          "observed": 10,
+          "unsupported": 0,
+          "unresolved": 0,
+          "not_run": 0,
+          "hits": 8,
+          "conditional_rate": 0.8,
+          "wilson": [
+            0.49016247153664183,
+            0.9433178485456247
+          ],
+          "support_coverage": 1.0
+        }
+      }
+    }
+  },
+  "found_by_any": {
+    "Standalone": {
+      "page1": {
+        "records": 20,
+        "counts": {
+          "N": 2,
+          "Y": 18
+        },
+        "rate": 0.9,
+        "wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "unresolved_ids": [],
+        "incomplete_ids": []
+      },
+      "within5": {
+        "records": 20,
+        "counts": {
+          "N": 1,
+          "Y": 19
+        },
+        "rate": 0.95,
+        "wilson": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "unresolved_ids": [],
+        "incomplete_ids": []
+      }
+    },
+    "Schemes": {
+      "page1": {
+        "records": 10,
+        "counts": {
+          "Y": 10
+        },
+        "rate": 1.0,
+        "wilson": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "unresolved_ids": [],
+        "incomplete_ids": []
+      },
+      "within5": {
+        "records": 10,
+        "counts": {
+          "Y": 10
+        },
+        "rate": 1.0,
+        "wilson": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "unresolved_ids": [],
+        "incomplete_ids": []
+      }
+    }
+  },
+  "first_query_found": {
+    "Standalone": {
+      "page1": {
+        "Q1": 17,
+        "Q4": 1
+      },
+      "within5": {
+        "Q1": 18,
+        "Q5": 1
+      }
+    },
+    "Schemes": {
+      "page1": {
+        "S1": 10
+      },
+      "within5": {
+        "S1": 10
+      }
+    }
+  },
+  "paired": [
+    {
+      "stratum": "Standalone",
+      "exact": "Q1",
+      "alternative": "Q2",
+      "cap": "page1",
+      "applicable_in_both": 3,
+      "identity_conflicts_reported_separately": [
+        "12691"
+      ],
+      "not_applicable_ids": [
+        "10682",
+        "12223",
+        "12319",
+        "13529",
+        "13891",
+        "14833",
+        "16989",
+        "22661",
+        "25832",
+        "40920",
+        "41038",
+        "50466",
+        "52123",
+        "52594",
+        "68966",
+        "69531",
+        "69613"
+      ],
+      "both": 0,
+      "exact_only": 2,
+      "alternative_only": 0,
+      "neither": 0,
+      "n": 2,
+      "excluded_ids": [],
+      "difference": -1.0,
+      "status": "complete"
+    },
+    {
+      "stratum": "Standalone",
+      "exact": "Q1",
+      "alternative": "Q2",
+      "cap": "within5",
+      "applicable_in_both": 3,
+      "identity_conflicts_reported_separately": [
+        "12691"
+      ],
+      "not_applicable_ids": [
+        "10682",
+        "12223",
+        "12319",
+        "13529",
+        "13891",
+        "14833",
+        "16989",
+        "22661",
+        "25832",
+        "40920",
+        "41038",
+        "50466",
+        "52123",
+        "52594",
+        "68966",
+        "69531",
+        "69613"
+      ],
+      "both": 0,
+      "exact_only": 2,
+      "alternative_only": 0,
+      "neither": 0,
+      "n": 2,
+      "excluded_ids": [],
+      "difference": -1.0,
+      "status": "complete"
+    },
+    {
+      "stratum": "Standalone",
+      "exact": "Q1",
+      "alternative": "Q3",
+      "cap": "page1",
+      "applicable_in_both": 9,
+      "identity_conflicts_reported_separately": [],
+      "not_applicable_ids": [
+        "12223",
+        "12682",
+        "13529",
+        "13891",
+        "14833",
+        "16989",
+        "22661",
+        "25832",
+        "40920",
+        "41038",
+        "69613"
+      ],
+      "both": 7,
+      "exact_only": 1,
+      "alternative_only": 0,
+      "neither": 1,
+      "n": 9,
+      "excluded_ids": [],
+      "difference": -0.1111111111111111,
+      "status": "complete"
+    },
+    {
+      "stratum": "Standalone",
+      "exact": "Q1",
+      "alternative": "Q3",
+      "cap": "within5",
+      "applicable_in_both": 9,
+      "identity_conflicts_reported_separately": [],
+      "not_applicable_ids": [
+        "12223",
+        "12682",
+        "13529",
+        "13891",
+        "14833",
+        "16989",
+        "22661",
+        "25832",
+        "40920",
+        "41038",
+        "69613"
+      ],
+      "both": 8,
+      "exact_only": 0,
+      "alternative_only": 0,
+      "neither": 1,
+      "n": 9,
+      "excluded_ids": [],
+      "difference": 0.0,
+      "status": "complete"
+    },
+    {
+      "stratum": "Schemes",
+      "exact": "S1",
+      "alternative": "S2",
+      "cap": "page1",
+      "applicable_in_both": 4,
+      "identity_conflicts_reported_separately": [],
+      "not_applicable_ids": [
+        "SC10936",
+        "SC10998",
+        "SC11030",
+        "SC11221",
+        "SC11239",
+        "SC11529"
+      ],
+      "both": 3,
+      "exact_only": 1,
+      "alternative_only": 0,
+      "neither": 0,
+      "n": 4,
+      "excluded_ids": [],
+      "difference": -0.25,
+      "status": "complete"
+    },
+    {
+      "stratum": "Schemes",
+      "exact": "S1",
+      "alternative": "S2",
+      "cap": "within5",
+      "applicable_in_both": 4,
+      "identity_conflicts_reported_separately": [],
+      "not_applicable_ids": [
+        "SC10936",
+        "SC10998",
+        "SC11030",
+        "SC11221",
+        "SC11239",
+        "SC11529"
+      ],
+      "both": 3,
+      "exact_only": 1,
+      "alternative_only": 0,
+      "neither": 0,
+      "n": 4,
+      "excluded_ids": [],
+      "difference": -0.25,
+      "status": "complete"
+    },
+    {
+      "stratum": "Schemes",
+      "exact": "S1",
+      "alternative": "S3",
+      "cap": "page1",
+      "applicable_in_both": 10,
+      "identity_conflicts_reported_separately": [],
+      "not_applicable_ids": [],
+      "both": 9,
+      "exact_only": 1,
+      "alternative_only": 0,
+      "neither": 0,
+      "n": 10,
+      "excluded_ids": [],
+      "difference": -0.1,
+      "status": "complete"
+    },
+    {
+      "stratum": "Schemes",
+      "exact": "S1",
+      "alternative": "S3",
+      "cap": "within5",
+      "applicable_in_both": 10,
+      "identity_conflicts_reported_separately": [],
+      "not_applicable_ids": [],
+      "both": 10,
+      "exact_only": 0,
+      "alternative_only": 0,
+      "neither": 0,
+      "n": 10,
+      "excluded_ids": [],
+      "difference": 0.0,
+      "status": "complete"
+    }
+  ],
+  "date_differences": [
+    {
+      "group": "Standalone main sample: published minus awarded",
+      "records": 20,
+      "median": 41.0,
+      "minimum": -209,
+      "maximum": 129,
+      "negative_ids": [
+        "13891"
+      ],
+      "excluded_ids": []
+    },
+    {
+      "group": "Standalone main sample, excluding D6 flags and reported re-uploads",
+      "records": 18,
+      "median": 41.0,
+      "minimum": 1,
+      "maximum": 129,
+      "negative_ids": [],
+      "excluded_ids": [
+        "13891",
+        "22661"
+      ]
+    },
+    {
+      "group": "Schemes main sample: published minus confirmed",
+      "records": 10,
+      "median": 47.5,
+      "minimum": 0,
+      "maximum": 282,
+      "negative_ids": [],
+      "excluded_ids": []
+    },
+    {
+      "group": "Secondary set, non-tax: published minus awarded",
+      "records": 22,
+      "median": 118.0,
+      "minimum": 3,
+      "maximum": 881,
+      "negative_ids": [],
+      "excluded_ids": []
+    },
+    {
+      "group": "Secondary set, tax measures: published minus awarded",
+      "records": 13,
+      "median": 409,
+      "minimum": 321,
+      "maximum": 611,
+      "negative_ids": [],
+      "excluded_ids": []
+    }
+  ],
+  "problems": []
+}
